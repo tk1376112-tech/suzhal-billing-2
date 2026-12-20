@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2a">
+<title>SUZHAL FLOUR MILL</title>
+<style>
+:root{
+  --g900:#0f3d2a;--g800:#14532d;--g700:#166534;--g600:#15803d;--g100:#dcfce7;--g50:#f0fdf4;
+  --bg:#f3f4f6;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;
+  --danger:#b91c1c;--danger-bg:#fef2f2;--warn:#92400e;--warn-bg:#fffbeb;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Nirmala UI","Latha",Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:16px;line-height:1.45;overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button,input,select{font:inherit;color:inherit}
+svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* Layout */
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;flex-shrink:0;background:var(--g900);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:16px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--g100);color:var(--g900);display:grid;place-items:center;font-weight:800;font-size:18px;flex-shrink:0}
+.brand .name{font-weight:800;letter-spacing:.04em;font-size:15px;line-height:1.2}
+.brand .sub{font-size:12px;opacity:.7;font-weight:400;letter-spacing:0}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:rgba(255,255,255,.82);padding:13px 14px;border-radius:10px;cursor:pointer;font-weight:600;min-height:48px}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button.active{background:var(--g100);color:var(--g900)}
+.side-foot{margin-top:auto;font-size:12px;opacity:.65;padding:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20}
+.topbar h1{margin:0;font-size:20px;color:var(--g900)}
+.topbar .date{color:var(--muted);font-size:14px;text-align:right}
+.topbar .mbrand{display:none}
+.content{padding:24px 28px 40px;max-width:1200px;width:100%}
+.bottomnav{display:none}
+
+/* Cards & forms */
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:18px;min-width:0}
+.card h2{margin:0 0 14px;font-size:18px;color:var(--g900)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--g900)}
+.narrow{max-width:560px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=date],input[type=search],select{
+  display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:48px;border:1.5px solid #d1d5db;border-radius:12px;background:#fff;font-size:16px;font-weight:400;
+}
+input:focus,select:focus{outline:none;border-color:var(--g600);box-shadow:0 0 0 3px rgba(21,128,61,.18)}
+.money{position:relative;margin-top:6px}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--g700);font-size:18px}
+.money input{margin-top:0;padding-left:34px;font-size:20px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--g700);background:#fff;color:var(--g800);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--g50)}
+.btn.primary{background:var(--g700);color:#fff}
+.btn.primary:hover{background:var(--g800)}
+.btn.big{width:100%;min-height:54px;font-size:18px}
+.btn.danger{border-color:#fca5a5;color:var(--danger)}
+.btn.danger:hover{background:var(--danger-bg)}
+.btn.danger.solid{background:#dc2626;border-color:#dc2626;color:#fff}
+.btn.danger.solid:hover{background:#b91c1c}
+.btn.danger.solid[disabled]{opacity:.4}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{color:var(--muted);font-size:13px}
+.msg{padding:11px 14px;border-radius:12px;font-size:14px;margin:0 0 14px}
+.msg.err{background:var(--danger-bg);color:var(--danger);border:1px solid #fecaca}
+.msg.ok{background:var(--g50);color:var(--g800);border:1px solid #bbf7d0}
+.msg.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #fde68a}
+.banner{margin:16px 28px 0}
+.cat-hint{min-height:28px;margin:-6px 0 12px}
+
+/* Chips */
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.c0{background:#dcfce7;color:#14532d}
+.chip.c1{background:#e0f2fe;color:#075985}
+.chip.c2{background:#fef3c7;color:#92400e}
+.chip.c3{background:#e5e7eb;color:#374151}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
+.stat{background:var(--g800);color:#fff;border-radius:var(--radius);padding:18px}
+.stat .k{font-size:13px;opacity:.8}
+.stat .v{font-size:28px;font-weight:800;margin-top:4px;word-break:break-word}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.catcard{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07);border-top:4px solid var(--g600)}
+.catcard.c1{border-top-color:#0284c7}
+.catcard.c2{border-top-color:#d97706}
+.catcard.grand{background:var(--g800);color:#fff;border-top-color:#86efac}
+.catcard.grand .catamt{color:#fff}
+.catcard.grand .catsub{color:rgba(255,255,255,.78)}
+.catcard .catname{font-weight:800;font-size:17px}
+.catcard .catamt{font-size:22px;font-weight:800;margin-top:4px;color:var(--g900);word-break:break-word}
+.catcard .catsub{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g600)}
+.period{font-weight:700;color:var(--g800);margin:0 0 12px}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;background:#e5e7eb;border-radius:12px;padding:5px;margin-bottom:16px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;border:0;background:transparent;padding:10px 14px;border-radius:9px;font-weight:700;color:#374151;cursor:pointer;min-height:44px}
+.tabs button.active{background:#fff;color:var(--g800);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* Filters */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.filters label{margin:0}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--g50);color:var(--g900);font-size:13px;position:sticky;top:0}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;background:var(--g50)}
+table.narrow-t{min-width:480px}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+
+/* Storage */
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.rcard{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
+.rcard .m{font-weight:800;font-size:17px;color:var(--g900)}
+.rcard .t{font-size:22px;font-weight:800;margin:4px 0}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--g600)}
+.meter.hot i{background:#d97706}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--g900);color:#fff;padding:13px 20px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:92vw;font-weight:600;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--danger)}
+.hidden{display:none!important}
+.paylbl{font-weight:600;font-size:14px;margin-bottom:6px}
+.paymode{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.paymode label.pm{margin:0;position:relative}
+.pm input{position:absolute;opacity:0;pointer-events:none}
+.pm span{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid #d1d5db;border-radius:12px;font-weight:700;cursor:pointer;background:#fff}
+.pm input:checked+span{background:var(--g100);border-color:var(--g600);color:var(--g900)}
+.pm input:focus-visible+span{box-shadow:0 0 0 3px rgba(21,128,61,.3)}
+.btnrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.paysplit{font-size:13px;margin-top:8px;line-height:1.5}
+.pm input:disabled+span{opacity:.4;cursor:not-allowed}
+.two{grid-template-columns:1fr 1fr}
+.due{color:var(--danger)}.adv{color:var(--g700)}
+.bal{font-size:32px;font-weight:800;margin:2px 0 4px}
+.clist{display:grid;gap:8px;margin-top:12px}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;font-weight:700}
+.clist button:hover{background:var(--g50)}
+.clist b{white-space:nowrap}
+.lrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.lrow>div:first-child{min-width:0}
+.lamt{text-align:right;white-space:nowrap}
+.lamt .btn{margin-top:6px}
+.lrow.void>div:first-child,.lrow.void .lamt strong{color:var(--muted);text-decoration:line-through}
+
+.txn-row{cursor:pointer;touch-action:pan-y}
+.txn-row:active{background:#f0fdf4}
+.txn-actions{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;margin:8px 0}
+.txn-actions button{min-height:38px}
+/* Branded transaction editor */
+.edit-overlay{position:fixed;inset:0;background:rgba(8,30,20,.66);backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.edit-overlay.open{display:flex}
+.edit-modal{width:min(100%,520px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.3);animation:editIn .18s ease-out;max-height:94vh;overflow-y:auto}
+@keyframes editIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.edit-head{padding:20px 22px;background:linear-gradient(125deg,#064e3b,#15803d 65%,#22a06b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.edit-head h2{margin:0;font-size:20px;color:#fff}.edit-head p{margin:5px 0 0;color:#d1fae5;font-size:13px}
+.edit-close{border:0;border-radius:50%;width:38px;height:38px;background:rgba(255,255,255,.18);color:#fff;font-size:23px;cursor:pointer}
+.edit-body{padding:20px 22px}.edit-body label{display:block;font-weight:700;font-size:13px;color:#374151;margin:0 0 14px}
+.edit-body input,.edit-body select{display:block;width:100%;margin-top:7px;min-height:46px;border:1.5px solid #d1d5db;border-radius:11px;padding:10px 12px;background:#fff;color:#111827;font:inherit;font-size:16px;outline:none}
+.edit-body input:focus,.edit-body select:focus{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.13)}
+.edit-paygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:8px 0 16px}
+.edit-pay{position:relative}.edit-pay input{position:absolute;opacity:0;pointer-events:none}.edit-pay span{display:flex;justify-content:center;align-items:center;min-height:46px;border:1.5px solid #d1d5db;border-radius:11px;background:#fff;font-weight:800;color:#374151;cursor:pointer}
+.edit-pay input:checked+span{background:#dcfce7;border-color:#16a34a;color:#166534;box-shadow:inset 0 0 0 1px #16a34a}
+.edit-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:13px;padding:12px;margin-bottom:14px}
+.edit-footer{display:flex;gap:10px;padding:15px 22px 20px;border-top:1px solid #e5e7eb;background:#f9fafb}.edit-footer button{flex:1;min-height:48px;font-size:15px}
+@media(max-width:520px){.edit-overlay{padding:8px;align-items:flex-end}.edit-modal{border-radius:20px 20px 12px 12px;max-height:94vh}.edit-body{padding:16px}.edit-head{padding:17px 18px}.edit-footer{padding:12px 16px 16px}}
+#printArea{display:none}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  .app,.bottomnav,#toast,.banner{display:none!important}
+  #printArea{display:block}
+  #printArea h1{font-size:20px;margin:0 0 2px;color:#0f3d2a}
+  #printArea h2{font-size:15px;margin:0 0 8px}
+  #printArea .psum{font-size:12px;margin:0 0 10px;line-height:1.7}
+  #printArea table{min-width:0;width:100%;font-size:11px}
+  #printArea th,#printArea td{white-space:normal;border:1px solid #999;padding:4px 6px}
+  #printArea th{background:#e8f5ec;position:static}
+  #printArea tr{page-break-inside:avoid}
+}
+.view{display:none}
+.view.active{display:block}
+
+@media (max-width:900px){
+  .sidebar{display:none}
+  .topbar{background:var(--g900);color:#fff;padding:12px 16px;border:0}
+  .topbar h1{color:#fff;font-size:17px}
+  .topbar .date{color:rgba(255,255,255,.75);font-size:12px}
+  .topbar .mbrand{display:grid}
+  .topbar .left{display:flex;align-items:center;gap:10px;min-width:0}
+  .mbrand{width:34px;height:34px;border-radius:9px;background:var(--g100);color:var(--g900);place-items:center;font-weight:800;flex-shrink:0}
+  .content{padding:16px 14px 100px}
+  .banner{margin:12px 14px 0}
+  .card{padding:16px}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+  .bottomnav button{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:#6b7280;font-size:12px;font-weight:700;min-height:58px;cursor:pointer}
+  .bottomnav button.active{color:var(--g700);background:var(--g50)}
+  #toast{bottom:78px}
+}
+@media (max-width:620px){
+  .cats{grid-template-columns:1fr}
+  .stat .v{font-size:24px}
+  .tabs button{padding:10px 12px;font-size:14px}
+}
+/* Cloud sync additions */
+.tright{display:flex;align-items:center;gap:12px;min-width:0}
+.cloudpill{border:0;border-radius:999px;padding:6px 13px;min-height:34px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;background:#dcfce7;color:#14532d}
+.cloudpill.warn{background:#fef3c7;color:#92400e}
+.cloudpill.bad{background:#fee2e2;color:#b91c1c}
+.cloudpill.busy{background:#e0f2fe;color:#075985}
+@media (max-width:900px){
+  .tright{flex-direction:column;align-items:flex-end;gap:3px}
+  .cloudpill{min-height:28px;padding:4px 11px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">Please enable JavaScript to use SUZHAL FLOUR MILL.</p></noscript>
+
+<div class="app" id="appShell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">S</div><div class="name">SUZHAL<br>FLOUR MILL<div class="sub">Billing &amp; Accounts</div></div></div>
+    <nav class="nav" id="sideNav" aria-label="Main menu"></nav>
+    <div class="side-foot">Billing &amp; Accounts &middot; Local / Cloud ready.</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="left"><div class="mbrand">S</div><h1 id="pageTitle">Billing</h1></div>
+      <div class="tright"><button type="button" class="cloudpill" id="cloudPill" data-act="cloud-sync">Connecting…</button><div class="date" id="todayLabel"></div></div>
+    </header>
+    <div id="banner" class="banner"></div>
+    <main class="content">
+
+      <section id="view-billing" class="view">
+        <div class="card narrow">
+          <h2>New Bill</h2>
+          <form id="billForm" novalidate autocomplete="off">
+            <label><span id="custLabel">Customer Name</span> <span class="opt">(optional)</span>
+              <input type="text" id="custName" maxlength="60" placeholder="Walk-in Customer" autocomplete="off" list="custList">
+            </label>
+            <datalist id="custList"></datalist>
+            <label>Flour Type
+              <select id="flourType"></select>
+            </label>
+            <div class="cat-hint" id="catHint"></div>
+            <label>Amount
+              <div class="money"><span>₹</span><input type="text" id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+            </label>
+            <div class="paylbl">Mode of Payment</div>
+            <div class="paymode" role="radiogroup" aria-label="Mode of Payment">
+              <label class="pm"><input type="radio" name="pay" value="CASH" checked><span>Cash</span></label>
+              <label class="pm"><input type="radio" name="pay" value="UPI"><span>UPI</span></label>
+              <label class="pm"><input type="radio" name="pay" value="MIXED"><span>UPI + Cash</span></label>
+              <label class="pm"><input type="radio" name="pay" value="CREDIT"><span>Credit</span></label>
+            </div>
+            <div id="mixedFields" class="hidden">
+              <label>Cash Amount<div class="money"><span>₹</span><input type="text" id="cashPart" inputmode="decimal" placeholder="0.00"></div></label>
+              <label>UPI Amount<div class="money"><span>₹</span><input type="text" id="upiPart" inputmode="decimal" placeholder="0.00"></div></label>
+              <div id="mixedHint" class="hint" style="margin:-6px 0 12px"></div>
+            </div>
+            <div id="creditHint" class="cat-hint hint"></div>
+            <div id="billMsg"></div>
+            <div class="btnrow"><button type="button" class="btn big" id="clearBtn">Clear</button><button type="submit" class="btn primary big" id="saveBtn">Save Bill</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-credit" class="view"></section>
+      <section id="view-accounts" class="view"></section>
+      <section id="view-items" class="view"></section>
+      <section id="view-storage" class="view"></section>
+
+    </main>
+  </div>
+</div>
+<nav class="bottomnav" id="bottomNav" aria-label="Main menu"></nav>
+<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="edit-overlay" id="txnEditOverlay" aria-hidden="true">
+  <section class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="edit-head"><div><h2 id="editTitle">Edit Transaction</h2><p id="editSubtitle">Update bill details</p></div><button type="button" class="edit-close" data-act="txn-edit-close" aria-label="Close">×</button></div>
+    <form id="txnEditForm" novalidate>
+      <div class="edit-body">
+        <label>Customer Name<input id="editCustomer" type="text" maxlength="60" placeholder="Walk-in Customer"></label>
+        <label>Amount (₹)<input id="editAmount" type="text" inputmode="decimal" placeholder="0.00"></label>
+        <div id="editCategoryWrap"><label>Flour Type / Category<select id="editCategory"></select></label></div>
+        <div id="editPaymentWrap"><div class="paylbl">Payment Mode</div><div class="edit-paygrid">
+          <label class="edit-pay"><input type="radio" name="editPay" value="CASH"><span>💵 Cash</span></label>
+          <label class="edit-pay"><input type="radio" name="editPay" value="UPI"><span>📱 UPI</span></label>
+          <label class="edit-pay"><input type="radio" name="editPay" value="MIXED"><span>🔀 UPI + Cash</span></label>
+          <label class="edit-pay"><input type="radio" name="editPay" value="CREDIT"><span>🧾 Credit</span></label>
+        </div></div>
+        <div id="editSplitWrap" class="edit-split hidden"><label>Cash Amount<input id="editCash" type="text" inputmode="decimal"></label><label>UPI Amount<input id="editUpi" type="text" inputmode="decimal"></label></div>
+        <div id="editFormHint" class="hint" aria-live="polite"></div>
+      </div>
+      <div class="edit-footer"><button type="button" class="btn" data-act="txn-edit-close">Cancel</button><button type="submit" class="btn primary">✓ Save Changes</button></div>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Constants ---------- */
+var APP = 'SUZHAL FLOUR MILL';
+var KEY = 'suzhal_flour_mill_v1';
+var DEFAULT_CATS = ['தானியம்', 'அரிசி மாவு', 'மசாலா'];
+var CATS = DEFAULT_CATS.slice();
+var PAY_LABEL = { CASH: 'Cash', UPI: 'UPI', MIXED: 'UPI + Cash', CREDIT: 'Credit' };
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var QUOTA_CHARS = 5000000; // approximate browser limit, used only for the usage meter
+
+/* ---------- Storage mode switch ----------
+   'local' : ACTIVE NOW — stores all records in this device's IndexedDB.
+   'cloud' : FUTURE CLOUD — activates the preserved Google Apps Script, Sheets & Drive integration below.
+   To enable cloud storage later: paste your Web App URL in CLOUD_URL and change STORAGE_MODE to 'cloud'. */
+var STORAGE_MODE = 'local';
+var IDB_NAME = 'suzhal_flour_mill_idb';
+var IDB_VERSION = 1;
+function isLocalMode() { return STORAGE_MODE !== 'cloud'; }
+
+/* ---------- Cloud settings (preserved for future activation) ----------
+   >>> Paste your Google Apps Script "Web app" URL below when activating cloud mode.
+   (It looks like https://script.google.com/macros/s/AKfycb.../exec  - see SETUP_INSTRUCTIONS.) */
+var CLOUD_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+var POLL_MS = 20000;        // look for other people's changes every 20 seconds
+var NET_TIMEOUT_MS = 25000; // give up on one request after 25 seconds (the entry is kept and retried)
+var K_CACHE = 'suzhal_cloud_cache_v1', K_OUTBOX = 'suzhal_cloud_outbox_v1',
+    K_PROBLEMS = 'suzhal_cloud_problems_v1', K_MIGRATED = 'suzhal_cloud_migrated_v1', K_LASTDL = 'suzhal_cloud_lastdl_v1';
+
+var ICONS = {
+  billing: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
+  credit: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  accounts: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>',
+  items: '<svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  storage: '<svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'
+};
+var VIEWS = [
+  { id: 'billing', label: 'Billing', shortLabel: 'Billing' },
+  { id: 'credit', label: 'Credit', shortLabel: 'Credit' },
+  { id: 'accounts', label: 'Accounts', shortLabel: 'Accounts' },
+  { id: 'items', label: 'Menu Items', shortLabel: 'Items' },
+  { id: 'storage', label: 'Storage', shortLabel: 'Storage' }
+];
+
+/* ---------- Helpers ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function timeKey(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
+function toPaise(n) { return Math.round(Number(n) * 100); }
+function inr(paise) {
+  return '₹' + (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtDate(k) { return k.split('-').reverse().join('/'); }
+function fmtTime(t) {
+  var p = t.split(':'), h = +p[0], ap = h >= 12 ? 'PM' : 'AM';
+  return (h % 12 || 12) + ':' + p[1] + ' ' + ap;
+}
+function fmtStamp(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + fmtTime(timeKey(d));
+}
+function fmtShort(d) { return DAYS[d.getDay()] + ' ' + pad(d.getDate()) + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); }
+function monthLabel(k) { var p = k.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function rand(n) {
+  var s = '', a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for (var i = 0; i < n; i++) s += a.charAt(Math.floor(Math.random() * a.length));
+  return s;
+}
+function catIndex(c) { var i = CATS.indexOf(c); return i < 0 ? 3 : i; }
+function chip(c) { return '<span class="chip c' + (catIndex(c) % 4) + '">' + esc(c) + '</span>'; }
+function isExpense(t) { return t && t.type === 'expense'; }
+function customerLabel(t) { return t.customer ? t.customer : 'Walk-in Customer'; }
+
+function UserError(msg) { this.message = msg; this.userError = true; }
+UserError.prototype = Object.create(Error.prototype);
+
+var toastTimer;
+function toast(msg, isErr) {
+  var t = $('#toast');
+  t.textContent = msg;
+  t.className = (isErr ? 'err ' : '') + 'show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.className = isErr ? 'err' : ''; }, isErr ? 5000 : 2800);
+}
+
+/* ---------- Persistence (single key, atomic write) ---------- */
+var state = emptyState();
+var locked = '';
+
+function emptyState() { return { categories: DEFAULT_CATS.slice(), items: [], txns: [], payments: [], reports: {}, meta: {} }; }
+function cleanCats(a) {
+  var out = DEFAULT_CATS.slice();
+  if (Array.isArray(a)) a.forEach(function (c) {
+    if (typeof c !== 'string') return;
+    c = c.replace(/\s+/g, ' ').trim();
+    if (!c || c.length > 40 || c.toLowerCase() === 'expense') return;
+    if (!out.some(function (x) { return x.toLowerCase() === c.toLowerCase(); })) out.push(c);
+  });
+  return out;
+}
+function setCats(list) { CATS.length = 0; list.forEach(function (c) { CATS.push(c); }); }
+function syncCats() { setCats((state && state.categories) || DEFAULT_CATS); }
+
+/* ---------- Cloud data layer ----------
+   All business records live in the shared cloud database (Google Sheets, through Apps Script).
+   This phone only keeps (1) a copy of the shared data so it can still be viewed offline and
+   (2) the OUTBOX: entries that were made here but are not confirmed by the server yet.
+   An entry leaves the outbox ONLY after the server confirms it, so nothing is silently lost.
+   Every entry carries a unique opId, so a retry can never create a duplicate. */
+function lsGet(k, d) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
+function storageWorks() { try { localStorage.setItem('suzhal_cloud_probe', '1'); localStorage.removeItem('suzhal_cloud_probe'); return true; } catch (e) { return false; } }
+
+function cloudConfigured() { return /^https:\/\/script\.google\.com\/(a\/[^\/\s]+\/)?macros\/s\/[^\s\/]+\/exec$/.test(CLOUD_URL); }
+function ApiError(code, msg) { this.code = code; this.message = msg; }
+ApiError.prototype = Object.create(Error.prototype);
+function NetError(msg) { this.code = 'network'; this.message = msg; this.network = true; }
+NetError.prototype = Object.create(Error.prototype);
+
+function blankCloud() { return { epoch: '', version: 0, txns: {}, payments: {}, categories: DEFAULT_CATS.slice(), billSeq: 0, lastSync: '', backup: null }; }
+function loadCache() {
+  var c = lsGet(K_CACHE, null);
+  if (!c || typeof c !== 'object' || !c.txns || !c.payments || !Array.isArray(c.categories)) return blankCloud();
+  return c;
+}
+var cloud = loadCache();
+var outbox = lsGet(K_OUTBOX, []);
+var problems = lsGet(K_PROBLEMS, []);
+if (!Array.isArray(outbox)) outbox = [];
+if (!Array.isArray(problems)) problems = [];
+var net = { status: 'idle', msg: '', okAt: '' };
+var waiters = {};   // opId -> function waiting for the server's answer
+var sending = {};   // opId -> true while the entry is on its way to the server
+
+function saveCache() { if (!lsSet(K_CACHE, cloud)) lsDel(K_CACHE); }   // the cache is only a convenience; free space for the outbox if full
+function persistOutbox() { return lsSet(K_OUTBOX, outbox); }
+
+/* ---------- Local Device Database (IndexedDB) ----------
+   Stores all business records permanently on this device in IndexedDB so data
+   survives refreshes, tab switches, and full browser restarts.
+   NEVER clears or overwrites existing records on startup.
+   The cloud functions below remain completely intact for future activation. */
+var localDb = { db: null, ready: false, error: '', engine: 'IndexedDB', lastSavedAt: '' };
+var idbOpenP = null;
+
+function localBytesHex(bytes) {
+  var out = '';
+  for (var i = 0; i < bytes.length; i++) out += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+  return out;
+}
+function localRandomHex(len) {
+  var n = len || 32;
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    var arr = new Uint8Array(Math.ceil(n / 2));
+    crypto.getRandomValues(arr);
+    return localBytesHex(arr).slice(0, n);
+  }
+  return rand(n).toLowerCase();
+}
+
+function idbAvailable() { return typeof indexedDB !== 'undefined' && !!indexedDB; }
+function idbOpen() {
+  if (localDb.db) return Promise.resolve(localDb.db);
+  if (idbOpenP) return idbOpenP;
+  idbOpenP = new Promise(function (resolve, reject) {
+    if (!idbAvailable()) {
+      localDb.ready = false; localDb.error = 'IndexedDB is not supported by this browser.';
+      reject(new Error(localDb.error)); return;
+    }
+    var req;
+    try { req = indexedDB.open(IDB_NAME, IDB_VERSION); }
+    catch (err) {
+      localDb.ready = false; localDb.error = 'Could not open local IndexedDB storage: ' + (err && err.message || err);
+      reject(new Error(localDb.error)); return;
+    }
+    req.onupgradeneeded = function (e) {
+      var db = e.target.result;
+      // Non-destructive schema creation: never clears or deletes existing stores/records
+      if (!db.objectStoreNames.contains('txns')) {
+        var sT = db.createObjectStore('txns', { keyPath: 'id' });
+        sT.createIndex('date', 'date', { unique: false });
+        sT.createIndex('category', 'category', { unique: false });
+        sT.createIndex('type', 'type', { unique: false });
+        sT.createIndex('payment', 'payment', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('payments')) {
+        var sP = db.createObjectStore('payments', { keyPath: 'id' });
+        sP.createIndex('date', 'date', { unique: false });
+        sP.createIndex('customer', 'customer', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('categories')) {
+        db.createObjectStore('categories', { keyPath: 'name' });
+      }
+      if (!db.objectStoreNames.contains('meta')) {
+        db.createObjectStore('meta', { keyPath: 'key' });
+      }
+      if (!db.objectStoreNames.contains('audit')) {
+        db.createObjectStore('audit', { keyPath: 'seq', autoIncrement: true });
+      }
+    };
+    req.onsuccess = function (e) {
+      var db = e.target.result;
+      db.onversionchange = function () { try { db.close(); } catch (x) { } localDb.db = null; idbOpenP = null; };
+      localDb.db = db; localDb.ready = true; localDb.error = '';
+      resolve(db);
+    };
+    req.onerror = function () {
+      var msg = (req.error && req.error.message) || 'Browser blocked IndexedDB storage.';
+      localDb.ready = false; localDb.error = msg;
+      reject(new Error(msg));
+    };
+    req.onblocked = function () {
+      localDb.ready = false; localDb.error = 'Local storage upgrade is blocked by another open tab. Close other tabs and reload.';
+      reject(new Error(localDb.error));
+    };
+  });
+  idbOpenP.then(function () {}, function () { idbOpenP = null; });
+  return idbOpenP;
+}
+function idbGetAll(store) {
+  return new Promise(function (resolve, reject) {
+    var req = store.getAll();
+    req.onsuccess = function () { resolve(req.result || []); };
+    req.onerror = function () { reject(req.error || new Error('IndexedDB read failed.')); };
+  });
+}
+function idbTxDone(tx) {
+  return new Promise(function (resolve, reject) {
+    tx.oncomplete = function () { resolve(); };
+    tx.onerror = function () { reject(tx.error || new Error('IndexedDB write failed.')); };
+    tx.onabort = function () { reject(tx.error || new Error('IndexedDB transaction aborted.')); };
+  });
+}
+function idbEnsureDefaults(db) {
+  return new Promise(function (resolve, reject) {
+    var tx = db.transaction(['categories', 'meta'], 'readwrite');
+    var cStore = tx.objectStore('categories'), mStore = tx.objectStore('meta');
+    var cats = null, metaRows = null;
+    function finishIfReady() {
+      if (cats === null || metaRows === null) return;
+      var metaMap = {};
+      metaRows.forEach(function (r) { metaMap[r.key] = r.value; });
+      if (!cats.length) {
+        var now = new Date().toISOString();
+        DEFAULT_CATS.forEach(function (n, idx) { cStore.put({ name: n, order: idx + 1, createdAt: now }); });
+      }
+      if (metaMap.version === undefined) mStore.put({ key: 'version', value: 0 });
+      if (metaMap.epoch === undefined) mStore.put({ key: 'epoch', value: 'local-' + localRandomHex(8) });
+      if (metaMap.billSeq === undefined) mStore.put({ key: 'billSeq', value: 0 });
+    }
+    var rC = cStore.getAll(), rM = mStore.getAll();
+    rC.onsuccess = function () { cats = rC.result || []; finishIfReady(); };
+    rM.onsuccess = function () { metaRows = rM.result || []; finishIfReady(); };
+    tx.oncomplete = function () { resolve(); };
+    tx.onerror = function () { reject(tx.error || new Error('IndexedDB init failed.')); };
+    tx.onabort = function () { reject(tx.error || new Error('IndexedDB init aborted.')); };
+  });
+}
+/* Non-destructive one-time import if user already had bills in localStorage before switching to IndexedDB */
+async function idbNonDestructiveSeedFromLocalStorage(db) {
+  var txRead = db.transaction(['txns', 'payments', 'meta'], 'readonly');
+  var existingTxns = await idbGetAll(txRead.objectStore('txns'));
+  var existingPays = await idbGetAll(txRead.objectStore('payments'));
+  var metaRows = await idbGetAll(txRead.objectStore('meta'));
+  var metaMap = {}; metaRows.forEach(function (r) { metaMap[r.key] = r.value; });
+  if (metaMap.legacyChecked) return;
+
+  var candidates = [];
+  var cached = lsGet(K_CACHE, null);
+  if (cached && cached.txns) {
+    Object.keys(cached.txns).forEach(function (k) { if (cached.txns[k] && !cached.txns[k].deleted) candidates.push({ kind: 'txn', rec: cached.txns[k] }); });
+  }
+  if (cached && cached.payments) {
+    Object.keys(cached.payments).forEach(function (k) { if (cached.payments[k]) candidates.push({ kind: 'pay', rec: cached.payments[k] }); });
+  }
+  var legacy = legacyScan();
+  if (legacy && !legacy.corrupt) {
+    legacy.txns.forEach(function (t) { candidates.push({ kind: 'txn', rec: t }); });
+    legacy.payments.forEach(function (p) { candidates.push({ kind: 'pay', rec: p }); });
+    if (Array.isArray(legacy.categories) && legacy.categories.length > DEFAULT_CATS.length) {
+      candidates.push({ kind: 'cats', list: legacy.categories });
+    }
+  }
+  var haveTxn = {}, havePay = {};
+  existingTxns.forEach(function (t) { haveTxn[t.id] = 1; });
+  existingPays.forEach(function (p) { havePay[p.id] = 1; });
+  var maxBill = parseInt(metaMap.billSeq, 10) || 0;
+  existingTxns.forEach(function (t) { if (t.billNo > maxBill) maxBill = t.billNo; });
+
+  var txW = db.transaction(['txns', 'payments', 'categories', 'meta'], 'readwrite');
+  var sT = txW.objectStore('txns'), sP = txW.objectStore('payments'), sC = txW.objectStore('categories'), sM = txW.objectStore('meta');
+  var catSeen = {};
+  DEFAULT_CATS.forEach(function (c, i) { catSeen[c.toLowerCase()] = i + 1; });
+  var nextOrder = DEFAULT_CATS.length + 1;
+  var importedCount = 0;
+
+  candidates.forEach(function (item) {
+    if (item.kind === 'cats') {
+      item.list.forEach(function (c) {
+        if (typeof c === 'string' && c.trim() && !catSeen[c.toLowerCase()]) {
+          catSeen[c.toLowerCase()] = nextOrder;
+          sC.put({ name: c.trim(), order: nextOrder++, createdAt: new Date().toISOString() });
+        }
+      });
+    } else if (item.kind === 'txn' && item.rec && item.rec.id && !haveTxn[item.rec.id]) {
+      var t = Object.assign({}, item.rec);
+      delete t.pending; delete t.migrate;
+      if (!t.billNo || !Number.isInteger(t.billNo) || t.billNo <= 0) t.billNo = ++maxBill;
+      else if (t.billNo > maxBill) maxBill = t.billNo;
+      if (!t.rev) t.rev = 1;
+      if (!t.itemName) t.itemName = t.category;
+      if (!t.createdAt) t.createdAt = new Date().toISOString();
+      haveTxn[t.id] = 1;
+      sT.put(t);
+      importedCount++;
+    } else if (item.kind === 'pay' && item.rec && item.rec.id && !havePay[item.rec.id]) {
+      var p = Object.assign({}, item.rec);
+      delete p.pending; delete p.migrate;
+      havePay[p.id] = 1;
+      sP.put(p);
+      importedCount++;
+    }
+  });
+  if (maxBill > (parseInt(metaMap.billSeq, 10) || 0)) sM.put({ key: 'billSeq', value: maxBill });
+  sM.put({ key: 'legacyChecked', value: true });
+  if (importedCount > 0) sM.put({ key: 'lastSavedAt', value: new Date().toISOString() });
+  await idbTxDone(txW);
+}
+async function idbLoadAll() {
+  var db = await idbOpen();
+  await idbEnsureDefaults(db);
+  await idbNonDestructiveSeedFromLocalStorage(db);
+  var tx = db.transaction(['txns', 'payments', 'categories', 'meta'], 'readonly');
+  var results = await Promise.all([
+    idbGetAll(tx.objectStore('txns')),
+    idbGetAll(tx.objectStore('payments')),
+    idbGetAll(tx.objectStore('categories')),
+    idbGetAll(tx.objectStore('meta'))
+  ]);
+  var txns = results[0], pays = results[1], cats = results[2], metaRows = results[3];
+  var metaMap = {}; metaRows.forEach(function (r) { metaMap[r.key] = r.value; });
+  cats.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  var catNames = cats.map(function (c) { return c.name; });
+  if (!catNames.length) catNames = DEFAULT_CATS.slice();
+
+  cloud.txns = {}; cloud.payments = {};
+  txns.forEach(function (t) { if (t && t.id && !t.deleted) cloud.txns[t.id] = t; });
+  pays.forEach(function (p) { if (p && p.id) cloud.payments[p.id] = p; });
+  cloud.categories = cleanCats(catNames);
+  cloud.epoch = String(metaMap.epoch || 'local');
+  cloud.version = parseInt(metaMap.version, 10) || 0;
+  cloud.billSeq = parseInt(metaMap.billSeq, 10) || 0;
+  cloud.lastSync = metaMap.lastSavedAt || new Date().toISOString();
+  localDb.lastSavedAt = metaMap.lastSavedAt || '';
+  localDb.ready = true; localDb.error = '';
+  rebuildState();
+  return true;
+}
+function localNormalizeMoney(v) {
+  if (typeof v === 'string') v = v.replace(/[,\s₹]/g, '');
+  var n = Number(v);
+  if (!isFinite(n) || n <= 0 || n > 99999999 || Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) return null;
+  return Math.round(n * 100) / 100;
+}
+async function applyLocalOp(type, data) {
+  var db;
+  try { db = await idbOpen(); }
+  catch (err) { return { status: 'rejected', error: 'Local storage error: ' + err.message, code: 'storage' }; }
+
+  try {
+    var txOutcome = await new Promise(function (resolve, reject) {
+      var tx = db.transaction(['txns', 'payments', 'categories', 'meta', 'audit'], 'readwrite');
+      var sT = tx.objectStore('txns'), sP = tx.objectStore('payments'), sC = tx.objectStore('categories'), sM = tx.objectStore('meta'), sA = tx.objectStore('audit');
+      var txns = null, pays = null, cats = null, metaRows = null, opRes = null, opErr = null;
+      var rT = sT.getAll(), rP = sP.getAll(), rC = sC.getAll(), rM = sM.getAll();
+      function runWrite() {
+        if (txns === null || pays === null || cats === null || metaRows === null) return;
+        try {
+          var metaMap = {}; metaRows.forEach(function (r) { metaMap[r.key] = r.value; });
+          var version = (parseInt(metaMap.version, 10) || 0) + 1;
+          var billSeq = parseInt(metaMap.billSeq, 10) || 0;
+          var byTxnId = {}, byPayId = {}, billNos = {};
+          txns.forEach(function (r) { byTxnId[r.id] = r; if (r.billNo > 0) { billNos[r.billNo] = 1; if (r.billNo > billSeq) billSeq = r.billNo; } });
+          pays.forEach(function (r) { byPayId[r.id] = r; });
+          cats.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+          var catNames = cats.length ? cats.map(function (c) { return c.name; }) : DEFAULT_CATS.slice();
+          var nowIso = new Date().toISOString();
+          var d = data || {}, migrate = !!d.migrate;
+
+          if (type === 'addTxn') {
+            var isExp = d.type === 'expense';
+            var amt = localNormalizeMoney(d.amount);
+            if (amt === null) throw new UserError('Enter a valid amount greater than ₹0 (up to 2 decimals).');
+            var cust = cleanName(d.customer);
+            var pay = String(d.payment == null ? '' : d.payment);
+            var allowed = isExp ? ['CASH', 'UPI'] : ['CASH', 'UPI', 'MIXED', 'CREDIT'];
+            if (allowed.indexOf(pay) < 0 && !(migrate && pay === '')) throw new UserError(isExp ? 'An expense can only be paid by Cash or UPI.' : 'Choose a payment mode.');
+            var cash = null, upi = null;
+            if (pay === 'MIXED') {
+              cash = localNormalizeMoney(d.cashAmount); upi = localNormalizeMoney(d.upiAmount);
+              if (cash === null || upi === null || Math.round((cash + upi) * 100) !== Math.round(amt * 100)) throw new UserError('Cash Amount + UPI Amount must exactly equal the bill amount.');
+            }
+            if (pay === 'CREDIT' && (!cust || cust.toLowerCase() === 'walk-in customer')) throw new UserError('Enter the customer name to give credit.');
+            var cat = isExp ? 'Expense' : String(d.category || '');
+            var ci = isExp ? -1 : catNames.indexOf(cat);
+            if (!isExp && ci < 0) throw new UserError('Unknown flour type: "' + cat + '".');
+            if (!validDate(d.date) || !/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(String(d.time || ''))) throw new UserError('Invalid date or time.');
+
+            var id = (typeof d.id === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(d.id)) ? d.id : ('SFM-' + d.date.replace(/-/g, '') + '-' + d.time.replace(/:/g, '') + '-' + rand(6));
+            if (byTxnId[id] && !byTxnId[id].deleted) {
+              if (migrate) opRes = { ok: true, existed: true, id: id, billNo: byTxnId[id].billNo };
+              else id = 'SFM-' + d.date.replace(/-/g, '') + '-' + d.time.replace(/:/g, '') + '-' + rand(6);
+            }
+            if (!opRes) {
+              var billNo = (migrate && Number.isInteger(d.billNo) && d.billNo > 0 && !billNos[d.billNo]) ? d.billNo : (billSeq + 1);
+              if (billNo > billSeq) billSeq = billNo;
+              var row = {
+                id: id, billNo: billNo, type: isExp ? 'expense' : 'sale', payment: pay, date: d.date, time: d.time,
+                customer: cust, itemId: isExp ? 'expense' : ('cat' + ci), itemName: isExp ? 'Expense' : cat,
+                category: isExp ? 'Expense' : cat, amount: amt, createdAt: d.createdAt || nowIso, rev: 1, seq: version, deleted: 0
+              };
+              if (pay === 'MIXED') { row.cashAmount = cash; row.upiAmount = upi; }
+              sT.put(row);
+              sA.add({ at: nowIso, action: migrate ? 'importTxn' : 'addTxn', recordId: id, details: 'Bill ' + billNo + ' | ' + row.category + ' | ' + amt });
+              opRes = { ok: true, id: id, billNo: billNo, record: row };
+            }
+          } else if (type === 'editTxn') {
+            var cur = byTxnId[d.id];
+            if (!cur || cur.deleted) throw new UserError('This bill no longer exists.');
+            var f = d.fields || {};
+            var amtE = localNormalizeMoney(f.amount);
+            if (amtE === null) throw new UserError('Enter a valid amount greater than ₹0.');
+            var custE = cleanName(f.customer);
+            var payE = String(f.payment || '');
+            if (cur.type === 'expense' && payE !== 'CASH' && payE !== 'UPI') throw new UserError('An expense can only be paid by Cash or UPI.');
+            if (payE === 'CREDIT' && (!custE || custE.toLowerCase() === 'walk-in customer')) throw new UserError('Enter a customer name for a Credit bill.');
+            var cashE = null, upiE = null;
+            if (payE === 'MIXED') {
+              cashE = localNormalizeMoney(f.cashAmount); upiE = localNormalizeMoney(f.upiAmount);
+              if (cashE === null || upiE === null || Math.round((cashE + upiE) * 100) !== Math.round(amtE * 100)) throw new UserError('Cash + UPI amounts must equal the bill amount.');
+            }
+            var catE = cur.type === 'expense' ? 'Expense' : String(f.category || cur.category);
+            var ciE = cur.type === 'expense' ? -1 : catNames.indexOf(catE);
+            if (cur.type !== 'expense' && ciE < 0) throw new UserError('Unknown flour type.');
+            cur.customer = custE; cur.amount = amtE; cur.payment = payE;
+            cur.category = catE; cur.itemName = catE; cur.itemId = cur.type === 'expense' ? 'expense' : ('cat' + ciE);
+            if (payE === 'MIXED') { cur.cashAmount = cashE; cur.upiAmount = upiE; } else { delete cur.cashAmount; delete cur.upiAmount; }
+            cur.updatedAt = nowIso; cur.rev = (cur.rev || 1) + 1; cur.seq = version;
+            sT.put(cur);
+            sA.add({ at: nowIso, action: 'editTxn', recordId: cur.id, details: 'Bill ' + cur.billNo + ' -> ' + amtE });
+            opRes = { ok: true, id: cur.id, billNo: cur.billNo, record: cur };
+          } else if (type === 'deleteTxn') {
+            var delT = byTxnId[d.id];
+            if (!delT || delT.deleted) opRes = { ok: true, alreadyDeleted: true };
+            else {
+              delT.deleted = 1; delT.updatedAt = nowIso; delT.rev = (delT.rev || 1) + 1; delT.seq = version;
+              sT.put(delT);
+              sA.add({ at: nowIso, action: 'deleteTxn', recordId: delT.id, details: 'Bill ' + delT.billNo });
+              opRes = { ok: true, id: delT.id, billNo: delT.billNo };
+            }
+          } else if (type === 'addPayment') {
+            var amtP = localNormalizeMoney(d.amount), custP = cleanName(d.customer), payP = String(d.payment || '');
+            if (amtP === null) throw new UserError('Enter a valid amount greater than ₹0.');
+            if (!custP) throw new UserError('Customer name is missing.');
+            if (payP !== 'CASH' && payP !== 'UPI') throw new UserError('Payment must be Cash or UPI.');
+            if (!validDate(d.date) || !/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(String(d.time || ''))) throw new UserError('Invalid date or time.');
+            var pid = String(d.id || '');
+            if (!/^[A-Za-z0-9_-]{4,80}$/.test(pid)) throw new UserError('Invalid payment id.');
+            if (byPayId[pid]) opRes = { ok: true, id: pid, existed: true, duplicate: !migrate };
+            else {
+              var prow = { id: pid, customer: custP, amount: amtP, payment: payP, date: d.date, time: d.time, cancelled: !!d.cancelled, createdAt: nowIso, seq: version };
+              sP.put(prow);
+              sA.add({ at: nowIso, action: migrate ? 'importPayment' : 'addPayment', recordId: pid, details: custP + ' | ' + amtP });
+              opRes = { ok: true, id: pid };
+            }
+          } else if (type === 'cancelPayment') {
+            var cp = byPayId[d.id];
+            if (!cp) throw new UserError('This payment no longer exists.');
+            if (cp.cancelled) opRes = { ok: true, alreadyCancelled: true };
+            else {
+              cp.cancelled = true; cp.cancelledAt = nowIso; cp.seq = version;
+              sP.put(cp);
+              sA.add({ at: nowIso, action: 'cancelPayment', recordId: cp.id, details: cp.customer + ' | ' + cp.amount });
+              opRes = { ok: true, id: cp.id };
+            }
+          } else if (type === 'addCategory') {
+            var nm = String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+            if (!nm) throw new UserError('Enter a category name.');
+            if (nm.toLowerCase() === 'expense') throw new UserError('"Expense" is reserved. Choose another name.');
+            if (catNames.some(function (c) { return c.toLowerCase() === nm.toLowerCase(); })) {
+              if (migrate) opRes = { ok: true, existed: true };
+              else throw new UserError('This category already exists.');
+            } else {
+              sC.put({ name: nm, order: cats.length + 1, createdAt: nowIso });
+              sA.add({ at: nowIso, action: 'addCategory', recordId: nm, details: nm });
+              opRes = { ok: true, name: nm };
+            }
+          } else {
+            throw new UserError('Unknown action.');
+          }
+          sM.put({ key: 'version', value: version });
+          sM.put({ key: 'billSeq', value: billSeq });
+          sM.put({ key: 'lastSavedAt', value: nowIso });
+        } catch (errW) {
+          opErr = errW;
+          try { tx.abort(); } catch (ae) { }
+        }
+      }
+      rT.onsuccess = function () { txns = rT.result || []; runWrite(); };
+      rP.onsuccess = function () { pays = rP.result || []; runWrite(); };
+      rC.onsuccess = function () { cats = rC.result || []; runWrite(); };
+      rM.onsuccess = function () { metaRows = rM.result || []; runWrite(); };
+      tx.oncomplete = function () { resolve(opRes); };
+      tx.onerror = function () { reject(opErr || tx.error || new Error('IndexedDB write failed.')); };
+      tx.onabort = function () { reject(opErr || tx.error || new Error('IndexedDB transaction aborted.')); };
+    });
+    await idbLoadAll();
+    renderCloudPill();
+    return { status: 'ok', result: txOutcome };
+  } catch (err) {
+    if (err && err.userError) return { status: 'rejected', error: err.message };
+    localDb.error = (err && err.message) || 'Failed to save locally in IndexedDB.';
+    renderCloudPill();
+    return { status: 'rejected', error: 'Local storage error: ' + localDb.error, code: 'storage' };
+  }
+}
+async function idbWipeBusinessData() {
+  var db = await idbOpen();
+  await new Promise(function (resolve, reject) {
+    var tx = db.transaction(['txns', 'payments', 'categories', 'meta', 'audit'], 'readwrite');
+    var sM = tx.objectStore('meta');
+    var rM = sM.getAll();
+    rM.onsuccess = function () {
+      var metaRows = rM.result || [];
+      var metaMap = {}; metaRows.forEach(function (r) { metaMap[r.key] = r.value; });
+      var nextVer = (parseInt(metaMap.version, 10) || 0) + 1;
+      var nowIso = new Date().toISOString();
+      tx.objectStore('txns').clear();
+      tx.objectStore('payments').clear();
+      var sC = tx.objectStore('categories');
+      sC.clear();
+      DEFAULT_CATS.forEach(function (n, idx) { sC.put({ name: n, order: idx + 1, createdAt: nowIso }); });
+      sM.put({ key: 'version', value: nextVer });
+      sM.put({ key: 'billSeq', value: 0 });
+      sM.put({ key: 'epoch', value: 'local-' + localRandomHex(8) });
+      sM.put({ key: 'lastSavedAt', value: nowIso });
+      tx.objectStore('audit').add({ at: nowIso, action: 'wipeAll', recordId: '', details: 'Cleared local business data' });
+    };
+    tx.oncomplete = function () { resolve(); };
+    tx.onerror = function () { reject(tx.error || new Error('IndexedDB wipe failed.')); };
+    tx.onabort = function () { reject(tx.error || new Error('IndexedDB wipe aborted.')); };
+  });
+  await idbLoadAll();
+}
+function persistProblems() { lsSet(K_PROBLEMS, problems.slice(-200)); }
+
+/* The screen always shows: shared cloud data + this phone's not-yet-uploaded entries on top. */
+function rebuildState() {
+  var txns = [], byId = {}, pays = [], cats = (cloud.categories || []).slice();
+  Object.keys(cloud.txns).forEach(function (k) { var c = Object.assign({}, cloud.txns[k]); txns.push(c); byId[c.id] = c; });
+  Object.keys(cloud.payments).forEach(function (k) { pays.push(Object.assign({}, cloud.payments[k])); });
+  outbox.forEach(function (op) {
+    var d = op.data || {}, r, t, f;
+    if (op.type === 'addTxn') {
+      r = Object.assign({}, d); delete r.migrate;
+      r.itemName = r.category; r.itemId = r.type === 'expense' ? 'expense' : 'cat' + Math.max(0, cats.indexOf(r.category));
+      r.billNo = 0; r.pending = true; r.createdAt = op.at; r.rev = 1;
+      txns.push(r); byId[r.id] = r;
+    } else if (op.type === 'editTxn') {
+      t = byId[d.id]; f = d.fields || {};
+      if (t) {
+        t.customer = f.customer || ''; t.amount = f.amount; t.payment = f.payment;
+        if (t.type !== 'expense') { t.category = f.category; t.itemName = f.category; t.itemId = 'cat' + Math.max(0, cats.indexOf(f.category)); }
+        if (f.payment === 'MIXED') { t.cashAmount = f.cashAmount; t.upiAmount = f.upiAmount; } else { delete t.cashAmount; delete t.upiAmount; }
+        t.pending = true;
+      }
+    } else if (op.type === 'deleteTxn') {
+      txns = txns.filter(function (x) { return x.id !== d.id; }); delete byId[d.id];
+    } else if (op.type === 'addPayment') {
+      r = Object.assign({}, d, { cancelled: false, pending: true }); delete r.migrate; pays.push(r);
+    } else if (op.type === 'cancelPayment') {
+      pays.forEach(function (p) { if (p.id === d.id) { p.cancelled = true; p.pending = true; } });
+    } else if (op.type === 'addCategory') {
+      if (!cats.some(function (c) { return c.toLowerCase() === String(d.name).toLowerCase(); })) cats.push(d.name);
+    }
+  });
+  txns.sort(function (a, b) { return (a.billNo || 1e12) - (b.billNo || 1e12); });
+  state = { categories: cleanCats(cats), items: [], txns: txns, payments: pays, reports: {}, meta: { lastBackupAt: lsGet(K_LASTDL, '') } };
+  setCats(state.categories);
+  monthsOf(txns).forEach(function (m) {
+    var rep = buildReport(m, txns);
+    if (cloud.lastSync) rep.updatedAt = cloud.lastSync;
+    state.reports[m] = rep;
+  });
+}
+
+/* ---------- Cloud polling ---------- */
+var pollTimer = null;
+function startPolling() {
+  stopPolling();
+  pollTimer = setInterval(poll, POLL_MS);
+}
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+/* ---------- Talking to the server (one request at a time, in order) ---------- */
+var netChain = Promise.resolve(), netBusy = 0;
+function callApi(body) {
+  var p = netChain.then(function () { return rawCall(body); });
+  netChain = p.then(function () { }, function () { });
+  return p;
+}
+async function rawCall(body) {
+  if (!cloudConfigured()) throw new ApiError('config', 'The website is not connected to the cloud yet (see SETUP_INSTRUCTIONS).');
+  var payload = Object.assign({}, body);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    setNet('offline', 'No internet connection.');
+    throw new NetError('No internet connection.');
+  }
+  netBusy++; setNet('syncing');
+  var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, NET_TIMEOUT_MS), data;
+  try {
+    var resp = await fetch(CLOUD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl.signal, cache: 'no-store' });
+    var text = await resp.text();
+    try { data = JSON.parse(text); } catch (pe) { data = null; }
+    if (!data) {
+      setNet('error', 'The cloud address did not answer correctly.');
+      throw new ApiError('server', 'The cloud address did not answer correctly. Check that the Web App is deployed with access "Anyone".');
+    }
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
+    setNet('offline', 'Cannot reach the cloud. Check the internet connection.');
+    throw new NetError('Cannot reach the cloud. Check the internet connection.');
+  } finally { clearTimeout(timer); netBusy--; }
+  if (data.ok === false) {
+    if (['server', 'setup', 'config', 'busy', 'internal'].indexOf(data.code) >= 0) setNet('error', data.error);
+    else setNet('online');
+    throw new ApiError(data.code || 'server', data.error || 'Server error.');
+  }
+  setNet('online');
+  return data;
+}
+function setNet(status, msg) {
+  net.status = status; net.msg = msg || '';
+  if (status === 'online') net.okAt = new Date().toISOString();
+  if (typeof renderCloudPill === 'function') renderCloudPill();
+}
+
+/* Merge what the server sent into the phone's copy of the shared data. */
+function applyServerData(res) {
+  if (res.backup) cloud.backup = res.backup;
+  if (res.unchanged) { cloud.lastSync = new Date().toISOString(); saveCache(); return; }
+  if (res.version === undefined) { saveCache(); return; }
+  if (res.mode === 'full' || String(res.epoch) !== String(cloud.epoch)) { cloud.txns = {}; cloud.payments = {}; }
+  (res.txns || []).forEach(function (t) {
+    if (t.deleted) { delete cloud.txns[t.id]; return; }
+    var ex = cloud.txns[t.id];
+    if (!ex || t.seq >= ex.seq) cloud.txns[t.id] = t;
+  });
+  (res.payments || []).forEach(function (p) {
+    var ex = cloud.payments[p.id];
+    if (!ex || p.seq >= ex.seq) cloud.payments[p.id] = p;
+  });
+  if (Array.isArray(res.categories)) cloud.categories = res.categories;
+  cloud.epoch = res.epoch; cloud.version = res.version; cloud.billSeq = res.billSeq || 0;
+  cloud.lastSync = new Date().toISOString();
+  saveCache();
+}
+
+/* ---------- The outbox: save now, upload safely ---------- */
+function uid() { return 'o' + Date.now().toString(36) + rand(8) + rand(4); }
+function describeOp(op) {
+  var d = op.data || {};
+  switch (op.type) {
+    case 'addTxn': return (d.type === 'expense' ? 'Expense ' : 'Bill ') + inr(toPaise(d.amount)) + ' · ' + d.category + (d.customer ? ' · ' + d.customer : '') + ' · ' + fmtDate(d.date);
+    case 'editTxn': return 'Change to a saved bill';
+    case 'deleteTxn': return 'Deleting a saved bill';
+    case 'addPayment': return 'Payment ' + inr(toPaise(d.amount)) + ' from ' + d.customer;
+    case 'cancelPayment': return 'Cancelling a payment';
+    case 'addCategory': return 'New category "' + d.name + '"';
+  }
+  return op.type;
+}
+function findPendingOp(type, id) {
+  for (var i = 0; i < outbox.length; i++) {
+    var o = outbox[i];
+    if (o.type === type && o.data && o.data.id === id) return o;
+  }
+  return null;
+}
+function removeFromOutbox(opId) { outbox = outbox.filter(function (o) { return o.opId !== opId; }); }
+function settle(op, outcome) { var w = waiters[op.opId]; if (w) { delete waiters[op.opId]; w(outcome); } }
+
+/* Put an entry in the active database:
+   - 'local' mode: writes transactionally straight to IndexedDB on this device.
+   - 'cloud' mode: puts in outbox (saved on phone immediately), then uploads to Google Apps Script. */
+function submitOp(type, data) {
+  if (isLocalMode()) {
+    return applyLocalOp(type, data);
+  }
+  var op = { opId: uid(), type: type, data: data, at: new Date().toISOString(), tries: 0 };
+  outbox.push(op);
+  var persisted = persistOutbox();
+  rebuildState();
+  renderCloudPill();
+  return new Promise(function (resolve) {
+    waiters[op.opId] = resolve;
+    flushAll().then(function () {
+      if (waiters[op.opId]) { delete waiters[op.opId]; resolve({ status: 'queued', persisted: persisted, why: net.status, msg: net.msg }); }
+    });
+  });
+}
+
+var flushP = null;
+function flushAll() {
+  if (!outbox.length) return Promise.resolve(true);
+  if (flushP) return flushP;
+  flushP = (async function () {
+    try {
+      var ok = true;
+      do { ok = await flushOnce(); } while (ok && outbox.length);
+      return ok;
+    } finally { flushP = null; }
+  })();
+  return flushP;
+}
+async function flushOnce() {
+  if (!outbox.length) return true;
+  var batch = outbox.slice(0, 100), res;
+  batch.forEach(function (o) { sending[o.opId] = true; });
+  try {
+    res = await callApi({ action: 'apply', ops: batch.map(function (o) { return { opId: o.opId, type: o.type, data: o.data }; }), since: cloud.version, epoch: cloud.epoch });
+  } catch (err) {
+    batch.forEach(function (o) { delete sending[o.opId]; });
+    // Keep outbox untouched on network or busy errors so nothing is lost
+    if (!err.network && err.code !== 'busy') {
+      batch.forEach(function (o) { o.tries = (o.tries || 0) + 1; o.lastError = err.message; });
+      var stuck = batch.filter(function (o) { return o.tries >= 6; });
+      stuck.forEach(function (o) { removeFromOutbox(o.opId); addProblem(o, err.message + ' (gave up after several tries)'); settle(o, { status: 'rejected', error: err.message }); });
+      persistOutbox(); rebuildState(); renderCloudPill();
+    }
+    return false;
+  }
+  batch.forEach(function (o) { delete sending[o.opId]; });
+  applyServerData(res);
+  var map = {}, allDone = true;
+  (res.results || []).forEach(function (r) { if (r && r.opId) map[r.opId] = r; });
+  batch.forEach(function (op) {
+    var r = map[op.opId];
+    if (!r) { allDone = false; return; }
+    if (r.ok) { removeFromOutbox(op.opId); settle(op, { status: 'ok', result: r }); }
+    else if (r.code === 'busy') { allDone = false; }
+    else {
+      var fg = !!waiters[op.opId];
+      removeFromOutbox(op.opId);
+      if (!fg) addProblem(op, r.error);
+      settle(op, { status: 'rejected', error: r.error, code: r.code });
+    }
+  });
+  persistOutbox(); rebuildState(); renderCloudPill(); scheduleRender(); refreshBanner();
+  return allDone;
+}
+function addProblem(op, msg) {
+  problems.push({ at: new Date().toISOString(), what: describeOp(op), error: msg, type: op.type, data: op.data });
+  persistProblems();
+}
+
+/* ---------- Pull changes (IndexedDB in local mode, Google Apps Script in cloud mode) ---------- */
+async function pull(manual) {
+  if (isLocalMode()) {
+    try {
+      await idbLoadAll();
+      renderCloudPill(); scheduleRender(); refreshBanner();
+      return { ok: true };
+    } catch (err) {
+      localDb.error = err && err.message ? err.message : 'Could not read local IndexedDB.';
+      renderCloudPill(); refreshBanner();
+      return { ok: false, error: localDb.error };
+    }
+  }
+  if (!cloudConfigured()) return { ok: false, error: 'The website is not connected to the cloud yet.' };
+  try {
+    await flushAll();
+    var res = await callApi({ action: 'sync', since: cloud.version, epoch: cloud.epoch });
+    applyServerData(res); rebuildState(); renderCloudPill(); scheduleRender(); refreshBanner();
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+function poll() {
+  if (isLocalMode()) return; // local mode does not poll a remote server
+  if (document.hidden || !cloudConfigured() || netBusy) return;
+  pull(false);
+}
+
+/* Do not redraw a screen while somebody is typing in it; redraw as soon as they finish. */
+var renderDirty = false;
+function userBusy() {
+  var a = document.activeElement;
+  if (a && a !== document.body && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.closest && a.closest('.content')) return true;
+  var ov = $('#txnEditOverlay'); if (ov && ov.classList.contains('open')) return true;
+  var box = $('#txnActionBox'); if (box && box.innerHTML) return true;
+  return false;
+}
+function scheduleRender() { if (userBusy()) { renderDirty = true; return; } renderDirty = false; render(); }
+
+/* ---------- Reports (always generated from transactions) ---------- */
+function paymentParts(t) {
+  var amount = toPaise(t.amount), cash = 0, upi = 0, credit = 0;
+  if (t.payment === 'MIXED') {
+    cash = toPaise(Number(t.cashAmount || 0));
+    upi = toPaise(Number(t.upiAmount || 0));
+    if (cash + upi !== amount) { cash = amount; upi = 0; }
+  } else if (t.payment === 'CASH') cash = amount;
+  else if (t.payment === 'UPI') upi = amount;
+  else if (t.payment === 'CREDIT') credit = amount;
+  return { CASH: cash, UPI: upi, CREDIT: credit };
+}
+function totals(list) {
+  var cat = {}, catBills = {}, catPay = {}, pay = { CASH: 0, UPI: 0, CREDIT: 0 }, total = 0, expense = 0, sales = 0;
+  CATS.forEach(function (c) { cat[c] = 0; catBills[c] = 0; catPay[c] = { CASH: 0, UPI: 0, CREDIT: 0 }; });
+  list.forEach(function (t) {
+    var p = toPaise(t.amount), parts = paymentParts(t);
+    if (isExpense(t)) { expense += p; return; }
+    total += p; sales++;
+    ['CASH','UPI','CREDIT'].forEach(function (m) { pay[m] += parts[m]; });
+    if (cat[t.category] !== undefined) {
+      cat[t.category] += p; catBills[t.category]++;
+      ['CASH','UPI','CREDIT'].forEach(function (m) { catPay[t.category][m] += parts[m]; });
+    }
+  });
+  return { total: total, bills: sales, cat: cat, catBills: catBills, expense: expense, net: total - expense, pay: pay, catPay: catPay };
+}
+function buildReport(mk, txns) {
+  var list = txns.filter(function (t) { return t.date.slice(0, 7) === mk; });
+  var t = totals(list), ct = {};
+  CATS.forEach(function (c) { ct[c] = t.cat[c] / 100; });
+  var p = mk.split('-');
+  return {
+    month: mk, label: monthLabel(mk), year: +p[0], monthNumber: +p[1],
+    totalSales: t.total / 100, totalBills: t.bills, totalExpenses: t.expense / 100, paymentTotals: { CASH: t.pay.CASH / 100, UPI: t.pay.UPI / 100, CREDIT: t.pay.CREDIT / 100 }, categoryTotals: ct,
+    transactionIds: list.map(function (x) { return x.id; }),
+    updatedAt: new Date().toISOString()
+  };
+}
+function sig(r) {
+  if (!r || !Array.isArray(r.transactionIds) || !r.categoryTotals) return 'x';
+  return r.totalBills + '|' + Math.round(r.totalSales * 100) + '|' + Math.round((r.totalExpenses || 0) * 100) + '|' + Math.round(((r.paymentTotals || {}).CASH || 0) * 100) + '/' + Math.round(((r.paymentTotals || {}).UPI || 0) * 100) + '/' + Math.round(((r.paymentTotals || {}).CREDIT || 0) * 100) + '|' +
+    CATS.map(function (c) { return Math.round((r.categoryTotals[c] || 0) * 100); }).join(',') + '|' + r.transactionIds.join(',');
+}
+function monthsOf(txns) {
+  var seen = {}, out = [];
+  txns.forEach(function (t) { var m = t.date.slice(0, 7); if (!seen[m]) { seen[m] = 1; out.push(m); } });
+  return out;
+}
+function staleMonths(s) {
+  return monthsOf(s.txns).filter(function (m) { return sig(s.reports[m]) !== sig(buildReport(m, s.txns)); });
+}
+function refreshReports(s, months) {
+  months.forEach(function (m) { s.reports[m] = buildReport(m, s.txns); });
+}
+
+/* ---------- Status and banners ---------- */
+function nEntries(n) { return n + (n === 1 ? ' entry' : ' entries'); }
+function netInfo() {
+  if (isLocalMode()) {
+    if (!localDb.ready || localDb.error) return { cls: 'bad', pill: '⚠ Local DB error', word: 'Error: ' + (localDb.error || 'IndexedDB unavailable') };
+    return { cls: 'ok', pill: '✓ Saved locally', word: 'IndexedDB active (on this device)' };
+  }
+  var n = outbox.length;
+  if (!cloudConfigured()) return { cls: 'bad', pill: '⚠ Cloud not set up', word: 'Not set up' };
+  if (net.status === 'syncing') return { cls: 'busy', pill: '⟳ Syncing…' + (n ? ' (' + n + ')' : ''), word: 'Syncing…' };
+  if (net.status === 'offline') return { cls: 'warn', pill: '⚠ Offline' + (n ? ' · ' + n + ' pending' : ''), word: 'Offline (no internet)' };
+  if (net.status === 'error') return { cls: 'bad', pill: '⚠ Cloud problem' + (n ? ' · ' + n + ' pending' : ''), word: 'Problem: ' + (net.msg || 'server error') };
+  var t = cloud.lastSync ? fmtTime(timeKey(new Date(cloud.lastSync))) : '';
+  if (n) return { cls: 'warn', pill: '⏳ ' + n + ' pending upload', word: 'Connected, ' + n + ' waiting to upload' };
+  return { cls: 'ok', pill: cloud.lastSync ? '✓ Synced ' + t : '☁ Connecting…', word: cloud.lastSync ? 'Connected' : 'Connecting…' };
+}
+function renderCloudPill() {
+  var el = $('#cloudPill'); if (!el) return;
+  var i = netInfo();
+  el.className = 'cloudpill ' + i.cls; el.textContent = i.pill;
+  el.title = isLocalMode() ? 'Tap to refresh from local IndexedDB' : 'Tap to synchronise now';
+  updateCloudCard();
+}
+function updateCloudCard() {
+  var a = $('#cvStatus'); if (!a) return;
+  var i = netInfo();
+  a.textContent = i.word; a.className = i.cls === 'ok' ? 'adv' : i.cls === 'bad' ? 'due' : '';
+  var t = $('#cvTime'); if (t) t.textContent = cloud.lastSync ? fmtStamp(cloud.lastSync) : 'not yet';
+}
+function refreshBanner() {
+  var h = '';
+  if (isLocalMode()) {
+    if (localDb.error) h += '<div class="msg err">Local storage problem (IndexedDB): ' + esc(localDb.error) + '</div>';
+    $('#banner').innerHTML = h;
+    return;
+  }
+  if (!cloudConfigured()) h += '<div class="msg err">Not connected to the cloud: the Web App URL has not been added to this website yet.</div>';
+  if (!storageWorks()) h += '<div class="msg warn">This browser blocks storage, so entries made while offline cannot be kept on this phone. Use a normal (non-private) browser window.</div>';
+  if (problems.length) h += '<div class="msg err">' + nEntries(problems.length) + ' could not be saved to the cloud. Open <b>Storage</b> to see what happened.</div>';
+  var sc = legacyScanCached();
+  if (sc && legacyHasData(sc) && !migrationDone()) h += '<div class="msg warn">Old bills saved only on this phone are not in the cloud yet. Open <b>Storage</b> and tap <b>Upload old data to the cloud</b>.</div>';
+  $('#banner').innerHTML = h;
+}
+
+/* ---------- Storage section: cloud cards ---------- */
+var driveFiles = null, cloudBusy = '';
+function statTile(k, v) { return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div></div>'; }
+function backupHtml() {
+  var b = cloud.backup;
+  if (!b || b.status === 'never') return 'No backup yet. The first one is made automatically tonight, or tap “Backup Now”.';
+  if (b.status === 'failed') return '<span class="due">The last backup FAILED (' + esc(b.error || 'unknown error') + ') on ' + esc(fmtStamp(b.at)) + '. Tap “Backup Now” to try again.</span>';
+  return '<span class="adv">✓ Last backup: ' + esc(fmtStamp(b.at)) + '</span> · file <b>' + esc(b.name) + '</b> (' + (b.bills || 0) + ' bills, ' + (b.payments || 0) + ' payments)';
+}
+function cloudCardHtml() {
+  var sales = 0, exps = 0, expAmt = 0, credBills = 0;
+  state.txns.forEach(function (t) {
+    if (isExpense(t)) { exps++; expAmt += toPaise(t.amount); }
+    else { sales++; if (t.payment === 'CREDIT') credBills++; }
+  });
+  var credRecs = credBills + state.payments.length, i = netInfo();
+  if (isLocalMode()) {
+    return '<div class="card"><h2>Local Device Storage <span class="hint" style="font-weight:400">· IndexedDB on this device</span></h2>' +
+      '<div class="stats">' + statTile('Total transactions (bills)', sales) + statTile('Total expenses', exps + ' · ' + inr(expAmt)) + statTile('Credit records', credRecs) + '</div>' +
+      '<p class="hint" style="margin:-4px 0 12px">Credit records = ' + plural(credBills, 'credit bill') + ' + ' + plural(state.payments.length, 'payment') + '.</p>' +
+      '<div style="line-height:1.9">' +
+      'Active database: <b id="cvStatus" class="' + (i.cls === 'ok' ? 'adv' : 'due') + '">' + esc(i.word) + '</b><br>' +
+      'Last saved / refreshed: <b id="cvTime">' + (cloud.lastSync ? esc(fmtStamp(cloud.lastSync)) : 'not yet') + '</b><br>' +
+      'Future cloud integration: <b>Preserved &amp; ready</b> (Google Sheets &amp; Google Drive code kept intact)</div>' +
+      '<p class="hint" style="margin:10px 0 14px">All bills, accounts, expenses, customer credit, categories, and reports are stored safely in this device\'s <b>IndexedDB</b> database. Data stays saved after refreshing, closing, and reopening the browser. Each phone maintains its own separate local data until cloud sync is enabled.</p>' +
+      '<div class="row"><button class="btn primary" data-act="cloud-sync"' + (cloudBusy ? ' disabled' : '') + '>⟳ Refresh Local Database</button></div>' +
+      '</div>';
+  }
+  var h = '<div class="card"><h2>Cloud Storage <span class="hint" style="font-weight:400">· shared across devices</span></h2>' +
+    '<div class="stats">' + statTile('Total transactions (bills)', sales) + statTile('Total expenses', exps + ' · ' + inr(expAmt)) + statTile('Credit records', credRecs) + '</div>' +
+    '<p class="hint" style="margin:-4px 0 12px">Credit records = ' + plural(credBills, 'credit bill') + ' + ' + plural(state.payments.length, 'payment') + '.</p>' +
+    '<div style="line-height:1.9">' +
+    'Cloud connection: <b id="cvStatus" class="' + (i.cls === 'ok' ? 'adv' : i.cls === 'bad' ? 'due' : '') + '">' + esc(i.word) + '</b><br>' +
+    'Last synchronised: <b id="cvTime">' + (cloud.lastSync ? esc(fmtStamp(cloud.lastSync)) : 'not yet') + '</b><br>' +
+    'Backup status: ' + backupHtml() + '</div>' +
+    '<p class="hint" style="margin:10px 0 14px">Backup information: every night the whole database is saved to Google Drive as one file per month (folder “SUZHAL FLOUR MILL Backups”). The file for the current month is updated each night, so there are no duplicate files. Backups run in the background and never block billing.</p>';
+  if (outbox.length) {
+    h += '<div class="msg warn"><strong>⏳ ' + nEntries(outbox.length) + ' saved on this phone, waiting to upload:</strong><br>' +
+      outbox.slice(0, 8).map(function (o) { return '• ' + esc(describeOp(o)); }).join('<br>') + (outbox.length > 8 ? '<br>… and ' + (outbox.length - 8) + ' more' : '') +
+      '<br><span class="hint">They upload automatically when the internet works. Do not clear this browser’s data until the list is empty.</span></div>';
+  }
+  h += '<div class="row"><button class="btn primary" data-act="cloud-sync"' + (cloudBusy ? ' disabled' : '') + '>⟳ Sync Now</button>' +
+    '<button class="btn" data-act="cloud-backup"' + (cloudBusy ? ' disabled' : '') + '>Backup Now</button>' +
+    '<button class="btn" data-act="drive-list"' + (cloudBusy ? ' disabled' : '') + '>Restore from Drive backup…</button></div>';
+  if (driveFiles) {
+    h += '<div style="margin-top:14px"><strong>Backups in Google Drive</strong>' +
+      '<p class="hint" style="margin:4px 0 8px">Restore only ADDS records that are missing. It never deletes or overwrites existing bills, and a safety copy is saved first.</p>' +
+      (driveFiles.length ? driveFiles.map(function (f) {
+        return '<div class="lrow"><div><strong>' + esc(f.name) + '</strong><div class="hint">' + esc(fmtStamp(f.updated)) + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB</div></div>' +
+          '<div class="lamt">' + (/^SFM_Backup_/.test(f.name) || /^SFM_Safety_/.test(f.name) ? '<button class="btn sm" data-act="drive-restore" data-id="' + esc(f.id) + '" data-n="' + esc(f.name) + '">Restore</button>' : '') + '</div></div>';
+      }).join('') : '<div class="empty">No backup files yet.</div>') + '</div>';
+  }
+  return h + '</div>';
+}
+function problemsCardHtml() {
+  if (!problems.length) return '';
+  return '<div class="card" style="border:2px solid #dc2626"><h2 style="color:#dc2626">Entries that could not be saved</h2>' +
+    '<p class="hint" style="margin-top:-6px">The server refused these entries (for example somebody else changed the same bill first). Nothing was lost silently: please check and enter them again if needed.</p>' +
+    problems.map(function (p, i) {
+      return '<div class="lrow"><div><strong>' + esc(p.what) + '</strong><div class="hint">' + esc(fmtStamp(p.at)) + '</div><div class="due" style="font-size:14px">' + esc(p.error) + '</div></div>' +
+        '<div class="lamt"><button class="btn sm" data-act="problem-dismiss" data-i="' + i + '">OK</button></div></div>';
+    }).join('') + '<div class="row" style="margin-top:12px"><button class="btn sm" data-act="problem-clear">Dismiss all</button></div></div>';
+}
+
+async function cloudSyncNow() {
+  cloudBusy = 'sync'; renderStorage();
+  var r = await pull(true);
+  cloudBusy = '';
+  if (r.ok) toast(isLocalMode() ? 'Refreshed from local IndexedDB' : (outbox.length ? 'Synced, but ' + nEntries(outbox.length) + ' still waiting' : 'Synchronised with the cloud'));
+  else toast(r.error, true);
+  if (view === 'storage') renderStorage();
+}
+async function cloudBackupNow() {
+  cloudBusy = 'backup'; renderStorage();
+  try {
+    var out = await callApi({ action: 'backupNow' });
+    cloud.backup = out.info; saveCache();
+    toast('Backup saved to Google Drive');
+  } catch (err) { toast(err.message, true); }
+  cloudBusy = ''; if (view === 'storage') renderStorage();
+}
+async function driveList() {
+  cloudBusy = 'list'; renderStorage();
+  try { var out = await callApi({ action: 'listBackups' }); driveFiles = out.backups || []; if (out.info) cloud.backup = out.info; }
+  catch (err) { toast(err.message, true); }
+  cloudBusy = ''; if (view === 'storage') renderStorage();
+}
+async function driveRestore(id, name) {
+  if (outbox.length) { toast('Wait until the pending entries have uploaded, then restore.', true); return; }
+  if (!confirm('Restore from "' + name + '"?\n\nRecords that are missing from the cloud will be ADDED. Existing records are never deleted or changed. A safety copy of the current data is saved to Google Drive first.')) return;
+  cloudBusy = 'restore'; renderStorage();
+  try {
+    var out = await callApi({ action: 'restoreBackup', fileId: id, since: cloud.version, epoch: cloud.epoch });
+    applyServerData(out); rebuildState();
+    var r = out.restored || {};
+    toast('Restored: ' + (r.bills || 0) + ' bills and ' + (r.payments || 0) + ' payments added, ' + (r.skipped || 0) + ' already present' + (r.rejected ? ', ' + r.rejected + ' skipped as invalid' : ''));
+  } catch (err) { toast(err.message, true); }
+  cloudBusy = ''; render();
+}
+
+/* ---------- Moving old data from this phone's browser into the cloud ---------- */
+var legacyCache = null, migBusy = false, migMsg = '';
+function legacyRaw() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+function cleanLegacyTxn(t, cats) {
+  if (!t || typeof t.id !== 'string' || !t.id || !validDate(t.date) || !/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(String(t.time))) return null;
+  var amount = Number(t.amount);
+  if (!isFinite(amount) || amount <= 0 || amount > 99999999 || Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6) return null;
+  var exp = t.type === 'expense', category = exp ? 'Expense' : String(t.category || '');
+  if (!exp && cats.indexOf(category) < 0) return null;
+  var pay = String(t.payment || ''), customer = cleanName(t.customer);
+  if (['', 'CASH', 'UPI', 'MIXED', 'CREDIT'].indexOf(pay) < 0) return null;
+  if (exp && (pay === 'MIXED' || pay === 'CREDIT')) return null;
+  var o = { id: t.id, type: exp ? 'expense' : 'sale', payment: pay, date: t.date, time: t.time, customer: customer, category: category, amount: Math.round(amount * 100) / 100 };
+  if (pay === 'MIXED') {
+    var c = Number(t.cashAmount), u = Number(t.upiAmount);
+    if (!(c > 0) || !(u > 0) || Math.round((c + u) * 100) !== Math.round(o.amount * 100)) return null;
+    o.cashAmount = c; o.upiAmount = u;
+  }
+  if (pay === 'CREDIT' && (!customer || customer.toLowerCase() === 'walk-in customer')) return null;
+  if (Number.isInteger(t.billNo) && t.billNo > 0) o.billNo = t.billNo;
+  return o;
+}
+function legacyScan() {
+  var raw = legacyRaw();
+  if (!raw) return null;
+  var p; try { p = JSON.parse(raw); } catch (e) { return { corrupt: true, raw: raw, txns: [], payments: [], categories: [], invalid: [] }; }
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return { corrupt: true, raw: raw, txns: [], payments: [], categories: [], invalid: [] };
+  var cats = cleanCats(p.categories), res = { categories: cats, txns: [], payments: [], invalid: [], raw: raw };
+  (Array.isArray(p.txns) ? p.txns : []).forEach(function (t, i) {
+    var c = cleanLegacyTxn(t, cats);
+    if (c) res.txns.push(c); else res.invalid.push('Bill ' + ((t && t.billNo) || '#' + (i + 1)));
+  });
+  (Array.isArray(p.payments) ? p.payments : []).forEach(function (q, i) {
+    var amt = q ? Number(q.amount) : 0, nm = q ? cleanName(q.customer) : '';
+    if (q && typeof q.id === 'string' && q.id && nm && (q.payment === 'CASH' || q.payment === 'UPI') && validDate(q.date) && /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(String(q.time)) && isFinite(amt) && amt > 0 && amt <= 99999999)
+      res.payments.push({ id: q.id, customer: nm, amount: Math.round(amt * 100) / 100, payment: q.payment, date: q.date, time: q.time, cancelled: !!q.cancelled });
+    else res.invalid.push('Payment #' + (i + 1));
+  });
+  res.txns.sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  return res;
+}
+function legacyScanCached() { if (legacyCache === null) legacyCache = legacyScan() || false; return legacyCache || null; }
+function legacyHasData(sc) { return !!(sc && (sc.corrupt || sc.txns.length || sc.payments.length || sc.invalid.length || sc.categories.length > DEFAULT_CATS.length)); }
+function migrationInfo() { return lsGet(K_MIGRATED, null); }
+function migrationDone() { var m = migrationInfo(); return !!(m && (m.verified || m.deleted)); }
+function migrationCardHtml() {
+  var sc = legacyScanCached(), m = migrationInfo();
+  if (!legacyHasData(sc) && !(m && m.verified)) return '';
+  if (m && m.deleted && !legacyHasData(sc)) return '';
+  var h = '<div class="card"><h2>Old data on this phone</h2>';
+  if (sc && sc.corrupt) {
+    h += '<div class="msg warn">Old saved data was found but could not be read. It has been left untouched.</div>' +
+      '<div class="row"><button class="btn sm" data-act="mig-download">Download old copy (JSON)</button></div></div>';
+    return h;
+  }
+  h += '<p style="margin-top:-6px">Found on this phone from the old version: <b>' + plural(sc.txns.length, 'bill') + '</b> (including expenses), <b>' + plural(sc.payments.length, 'credit payment') + '</b>' +
+    (sc.categories.length > DEFAULT_CATS.length ? ', <b>' + (sc.categories.length - DEFAULT_CATS.length) + ' custom categories</b>' : '') + '.' +
+    (sc.invalid.length ? ' <span class="due">' + sc.invalid.length + ' damaged record(s) cannot be uploaded.</span>' : '') + '</p>';
+  if (migMsg) h += '<div class="msg ' + (/problem|not|could/i.test(migMsg) ? 'warn' : 'ok') + '">' + migMsg + '</div>';
+  if (m && m.verified) {
+    h += '<div class="msg ok"><strong>✓ Uploaded and checked</strong> on ' + esc(fmtStamp(m.at)) + ': every record was found in the cloud. Your old copy is still on this phone and has not been erased.</div>' +
+      '<div class="row"><button class="btn sm" data-act="mig-download">Download old copy (JSON)</button><button class="btn sm danger" data-act="mig-delete">Delete old copy from this phone</button></div>';
+  } else {
+    h += '<p class="hint">Upload copies these records into the shared cloud database. Records already uploaded are recognised and skipped, so pressing it twice never creates duplicates. Nothing is erased from this phone.</p>' +
+      '<div class="row"><button class="btn primary" data-act="mig-start"' + (migBusy ? ' disabled' : '') + '>' + (migBusy ? 'Uploading…' : 'Upload old data to the cloud') + '</button>' +
+      '<button class="btn sm" data-act="mig-download">Download old copy (JSON)</button></div>';
+  }
+  return h + '</div>';
+}
+function hash36(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+/* Shared by "upload old data" and "restore from a backup file".
+   In 'local' mode: imports missing records into IndexedDB safely without duplicates.
+   In 'cloud' mode: uploads to Google Apps Script, skips existing records, and verifies with a fresh sync. */
+async function uploadRecords(rec, progress) {
+  if (isLocalMode()) {
+    var outL = { total: 0, added: 0, existed: 0, rejected: [], missing: [], verified: true };
+    var haveC = {}; (cloud.categories || []).forEach(function (c) { haveC[c.toLowerCase()] = 1; });
+    for (var ci = 0; ci < rec.categories.length; ci++) {
+      var cn = rec.categories[ci];
+      if (!haveC[cn.toLowerCase()]) {
+        outL.total++;
+        var rc = await applyLocalOp('addCategory', { name: cn, migrate: true });
+        if (rc.status === 'ok') { if (rc.result && rc.result.existed) outL.existed++; else outL.added++; }
+        else outL.rejected.push({ what: 'Category ' + cn, error: rc.error });
+      }
+    }
+    for (var ti = 0; ti < rec.txns.length; ti++) {
+      var t = rec.txns[ti]; outL.total++;
+      var rt = await applyLocalOp('addTxn', Object.assign({}, t, { migrate: true }));
+      if (rt.status === 'ok') { if (rt.result && rt.result.existed) outL.existed++; else outL.added++; }
+      else outL.rejected.push({ what: 'Bill ' + (t.billNo || '') + ' ' + fmtDate(t.date), error: rt.error });
+      if (progress && (ti % 25 === 0 || ti === rec.txns.length - 1)) progress(ti + 1, rec.txns.length + rec.payments.length);
+    }
+    for (var pi = 0; pi < rec.payments.length; pi++) {
+      var p = rec.payments[pi]; outL.total++;
+      var rp = await applyLocalOp('addPayment', Object.assign({}, p, { migrate: true }));
+      if (rp.status === 'ok') { if (rp.result && rp.result.existed) outL.existed++; else outL.added++; }
+      else outL.rejected.push({ what: 'Payment ' + p.customer, error: rp.error });
+    }
+    await idbLoadAll();
+    outL.verified = !outL.rejected.length;
+    return outL;
+  }
+  var ops = [], meta = [], have = {};
+  (cloud.categories || []).forEach(function (c) { have[c.toLowerCase()] = 1; });
+  rec.categories.forEach(function (c) {
+    if (!have[c.toLowerCase()]) { ops.push({ opId: 'MIGC-' + hash36(c.toLowerCase()), type: 'addCategory', data: { name: c, migrate: true } }); meta.push({ kind: 'cat', name: c }); }
+  });
+  rec.txns.forEach(function (t) {
+    ops.push({ opId: ('MIG-' + t.id).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80), type: 'addTxn', data: Object.assign({}, t, { migrate: true }) });
+    meta.push({ kind: 'txn', rec: t });
+  });
+  rec.payments.forEach(function (p) {
+    ops.push({ opId: ('MIGP-' + p.id).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80), type: 'addPayment', data: Object.assign({}, p, { migrate: true }) });
+    meta.push({ kind: 'pay', rec: p });
+  });
+  var results = {}, out = { total: ops.length, added: 0, existed: 0, rejected: [], missing: [] };
+  for (var i = 0; i < ops.length; i += 100) {
+    var res = await callApi({ action: 'apply', ops: ops.slice(i, i + 100), since: cloud.version, epoch: cloud.epoch });
+    applyServerData(res);
+    (res.results || []).forEach(function (r) { if (r && r.opId) results[r.opId] = r; });
+    if (progress) progress(Math.min(i + 100, ops.length), ops.length);
+  }
+  var full = await callApi({ action: 'sync', since: 0, epoch: '' });
+  applyServerData(full);
+  var catHave = {}; (cloud.categories || []).forEach(function (c) { catHave[c.toLowerCase()] = 1; });
+  ops.forEach(function (op, i) {
+    var r = results[op.opId], m = meta[i];
+    if (!r || !r.ok) { out.rejected.push({ what: m.kind === 'cat' ? 'Category ' + m.name : m.kind === 'txn' ? 'Bill ' + (m.rec.billNo || '') + ' ' + fmtDate(m.rec.date) + ' ' + inr(toPaise(m.rec.amount)) : 'Payment ' + m.rec.customer + ' ' + inr(toPaise(m.rec.amount)), error: r ? r.error : 'No answer from the server' }); return; }
+    var ok;
+    if (m.kind === 'cat') ok = !!catHave[m.name.toLowerCase()];
+    else if (m.kind === 'txn') { var c = cloud.txns[r.id]; ok = !!c && Math.abs(c.amount - m.rec.amount) < 0.001 && c.date === m.rec.date; }
+    else ok = !!cloud.payments[r.id];
+    if (!ok) { out.missing.push(m.kind); return; }
+    if (r.existed || r.duplicate) out.existed++; else out.added++;
+  });
+  rebuildState();
+  out.verified = !out.rejected.length && !out.missing.length;
+  return out;
+}
+async function startMigration() {
+  if (migBusy) return;
+  var sc = legacyScan();
+  if (!sc || sc.corrupt) { toast('The old data could not be read.', true); return; }
+  if (!confirm('Upload ' + plural(sc.txns.length, 'bill') + ' and ' + plural(sc.payments.length, 'payment') + ' from this phone to the shared cloud database?\n\nNothing will be erased from this phone.')) return;
+  migBusy = true; migMsg = ''; renderStorage();
+  try {
+    var out = await uploadRecords(sc, function (n, t) { toast('Uploading… ' + n + ' of ' + t); });
+    var all = out.verified && !sc.invalid.length;
+    if (out.verified) lsSet(K_MIGRATED, { at: new Date().toISOString(), txns: sc.txns.length, payments: sc.payments.length, added: out.added, existed: out.existed, verified: !sc.invalid.length });
+    migMsg = out.verified
+      ? 'Checked in the cloud: ' + out.added + ' records newly uploaded, ' + out.existed + ' were already there.' + (sc.invalid.length ? ' ' + sc.invalid.length + ' damaged record(s) were NOT uploaded, so the old copy is kept.' : '')
+      : 'Problem: ' + out.rejected.length + ' record(s) were refused and ' + out.missing.length + ' could not be found in the cloud afterwards. The old copy is kept. ' + out.rejected.slice(0, 3).map(function (r) { return esc(r.what) + ' (' + esc(r.error) + ')'; }).join('; ');
+    toast(all ? 'Old data uploaded and verified' : 'Upload finished with problems', !all);
+    legacyCache = null;
+  } catch (err) { migMsg = 'Upload stopped: ' + esc(err.message) + ' Nothing was erased. You can press the button again; already-uploaded records are skipped.'; toast(err.message, true); }
+  migBusy = false; refreshBanner(); if (view === 'storage') renderStorage();
+}
+function offerMigration() {
+  var sc = legacyScanCached();
+  if (!sc || !legacyHasData(sc) || migrationDone() || sc.corrupt) return;
+  if (confirm('Old bills saved on this phone were found (' + plural(sc.txns.length, 'bill') + ', ' + plural(sc.payments.length, 'payment') + ').\n\nUpload them to the shared cloud database now?\n(Nothing is erased from this phone.)')) startMigration();
+  else toast('You can do this later in Storage → Upload old data');
+}
+function deleteLegacy() {
+  var m = migrationInfo(), sc = legacyScan();
+  if (!m || !m.verified || !sc || sc.corrupt) { toast('Upload and verify first.', true); return; }
+  var bad = 0;
+  sc.txns.forEach(function (t) { var found = false; for (var k in cloud.txns) { var c = cloud.txns[k]; if (c.date === t.date && c.time === t.time && Math.abs(c.amount - t.amount) < 0.001) { found = true; break; } } if (!found) bad++; });
+  sc.payments.forEach(function (p) { if (!cloud.payments[p.id]) bad++; });
+  if (bad) { toast(bad + ' old record(s) are not in the cloud copy on this phone. Press Sync Now first.', true); return; }
+  if (!confirm('Delete the OLD copy of the data from this phone?\n\nEvery record has been checked in the cloud. This only removes the old local copy.')) return;
+  try {
+    var del = [];
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(KEY) === 0) del.push(k); }
+    del.forEach(function (k) { localStorage.removeItem(k); });
+  } catch (e) { toast('Could not delete: browser storage is blocked.', true); return; }
+  m.deleted = true; lsSet(K_MIGRATED, m);
+  legacyCache = null; migMsg = '';
+  toast('Old copy removed from this phone');
+  refreshBanner(); renderStorage();
+}
+
+/* ---------- Navigation ---------- */
+var view = 'billing';
+function buildNav() {
+  var sideHtml = VIEWS.map(function (v) {
+    return '<button type="button" data-view="' + v.id + '" aria-label="' + v.label + '">' + ICONS[v.id] + '<span>' + v.label + '</span></button>';
+  }).join('');
+  var botHtml = VIEWS.map(function (v) {
+    return '<button type="button" data-view="' + v.id + '" aria-label="' + v.label + '">' + ICONS[v.id] + '<span>' + (v.shortLabel || v.label) + '</span></button>';
+  }).join('');
+  $('#sideNav').innerHTML = sideHtml;
+  $('#bottomNav').innerHTML = botHtml;
+}
+function go(v) {
+  if (!VIEWS.some(function (x) { return x.id === v; })) v = 'billing';
+  view = v;
+  sv.danger = false; sv.step = 0; sv.taps = 0;
+  if (v !== view) cr = newCredit();
+  if (location.hash !== '#' + v) { try { history.replaceState(null, '', '#' + v); } catch (e) { } }
+  render();
+  window.scrollTo(0, 0);
+}
+function render() {
+  syncCats();
+  document.querySelectorAll('.view').forEach(function (el) { el.classList.toggle('active', el.id === 'view-' + view); });
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    if (b.closest('nav')) b.classList.toggle('active', b.getAttribute('data-view') === view);
+  });
+  $('#pageTitle').textContent = VIEWS.filter(function (v) { return v.id === view; })[0].label;
+  var n = new Date();
+  $('#todayLabel').textContent = DAYS_LONG[n.getDay()] + ', ' + n.getDate() + ' ' + MONTHS[n.getMonth()] + ' ' + n.getFullYear();
+  if (view === 'billing') renderBilling();
+  else if (view === 'credit') renderCredit();
+  else if (view === 'accounts') renderAccounts();
+  else if (view === 'items') renderItems();
+  else renderStorage();
+}
+
+/* ---------- BILLING ---------- */
+function renderBilling() {
+  var sel = $('#flourType'), prev = sel.value;
+  sel.innerHTML = '<option value="">Select flour type</option>' +
+    CATS.map(function (c, i) { return '<option value="cat' + i + '">' + esc(c) + '</option>'; }).join('') +
+    '<option value="expense">Expense</option>';
+  if (prev) sel.value = prev;
+  $('#saveBtn').disabled = !!locked;
+  $('#custList').innerHTML = accounts().map(function (a) { return '<option value="' + esc(a.name) + '"></option>'; }).join('');
+  updateCatHint();
+}
+function updateCatHint() {
+  var exp = $('#flourType').value === 'expense';
+  $('#custLabel').textContent = exp ? 'Expense For' : 'Customer Name';
+  $('#custName').placeholder = exp ? 'e.g. Electricity bill' : 'Walk-in Customer';
+  $('#catHint').innerHTML = exp ? '<span class="chip c3">Expense</span> <span class="hint">Deducted in Accounts, not counted as sales</span>' : '';
+  var credit = document.querySelector('input[name=pay][value=CREDIT]');
+  var mixedPay = document.querySelector('input[name=pay][value=MIXED]');
+  credit.disabled = exp;
+  mixedPay.disabled = exp;
+  if (exp && (credit.checked || mixedPay.checked)) setPay('CASH');
+  $('#mixedFields').classList.toggle('hidden', exp || !mixedPay.checked);
+  updateMixedHint();
+  updateCreditHint();
+}
+function updateCreditHint() {
+  var box = $('#creditHint');
+  if (!document.querySelector('input[name=pay][value=CREDIT]').checked) { box.innerHTML = ''; return; }
+  var name = cleanName($('#custName').value), a = findAccount(name);
+  box.innerHTML = !name ? 'Enter the customer name to give credit.' :
+    a ? esc(a.name) + ' now: ' + balText(a.balance) : 'New credit customer.';
+}
+function updateMixedHint() {
+  var total = parseAmount($('#amount').value), c = parseAmount($('#cashPart').value), u = parseAmount($('#upiPart').value);
+  $('#mixedHint').textContent = 'Cash + UPI: ' + (c === null ? '₹0.00' : inr(toPaise(c))) + ' + ' + (u === null ? '₹0.00' : inr(toPaise(u))) + ' / Bill: ' + (total === null ? '₹0.00' : inr(toPaise(total)));
+}
+function parseAmount(raw) {
+  var s = String(raw).replace(/[,\s₹]/g, '');
+  if (!/^\d{1,8}(\.\d{1,2})?$/.test(s)) return null;
+  var n = parseFloat(s);
+  return n > 0 ? Math.round(n * 100) / 100 : null;
+}
+function setPay(v) { var r = document.querySelector('input[name=pay][value=' + v + ']'); if (r) r.checked = true; }
+function clearBill() {
+  $('#custName').value = ''; $('#flourType').value = ''; $('#amount').value = ''; $('#cashPart').value = ''; $('#upiPart').value = '';
+  setPay('CASH'); updateCatHint(); $('#billMsg').innerHTML = '';
+}
+var saving = false;
+async function saveBill(e) {
+  e.preventDefault();
+  if (saving) return;
+  var box = $('#billMsg');
+  box.innerHTML = '';
+  var itemId = $('#flourType').value;
+  var amount = parseAmount($('#amount').value);
+  var customer = $('#custName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+  var checked = document.querySelector('input[name=pay]:checked'), pay = checked && PAY_LABEL[checked.value] ? checked.value : 'CASH';
+  if (!itemId) { box.innerHTML = '<div class="msg err">Please select a flour type.</div>'; $('#flourType').focus(); return; }
+  if (amount === null) { box.innerHTML = '<div class="msg err">Enter a valid amount greater than ₹0 (up to 2 decimals).</div>'; $('#amount').focus(); return; }
+  var cashPart = null, upiPart = null;
+   if (pay === 'MIXED') {
+     cashPart = parseAmount($('#cashPart').value); upiPart = parseAmount($('#upiPart').value);
+     if (cashPart === null || upiPart === null || Math.round((cashPart + upiPart) * 100) !== Math.round(amount * 100)) {
+       box.innerHTML = '<div class="msg err">Cash Amount + UPI Amount must exactly equal the bill amount.</div>'; return;
+     }
+   }
+   if (pay === 'CREDIT' && (!customer || customer.toLowerCase() === 'walk-in customer')) { box.innerHTML = '<div class="msg err">Enter the customer name to give credit.</div>'; $('#custName').focus(); return; }
+  if (pay === 'CREDIT' && itemId === 'expense') { box.innerHTML = '<div class="msg err">An expense cannot be saved as customer credit.</div>'; return; }
+  var isExp = itemId === 'expense', ci = /^cat\d{1,3}$/.test(itemId) && +itemId.slice(3) < CATS.length ? +itemId.slice(3) : -1;
+  if (!isExp && ci < 0) { box.innerHTML = '<div class="msg err">Please select a flour type.</div>'; return; }
+  saving = true;
+  $('#saveBtn').disabled = true;
+  $('#saveBtn').textContent = 'Saving…';
+  try {
+    var now = new Date(), d = dateKey(now), t = timeKey(now);
+    var data = { id: 'SFM-' + d.replace(/-/g, '') + '-' + t.replace(/:/g, '') + '-' + rand(6), type: isExp ? 'expense' : 'sale', payment: pay, date: d, time: t, customer: customer, category: isExp ? 'Expense' : CATS[ci], amount: amount };
+    if (pay === 'MIXED') { data.cashAmount = cashPart; data.upiAmount = upiPart; }
+    var out = await submitOp('addTxn', data);
+    if (out.status === 'rejected') {
+      box.innerHTML = '<div class="msg err"><strong>Not saved.</strong> ' + esc(out.error) + '</div>';
+      toast(out.error, true);
+    } else {
+      $('#custName').value = '';
+      $('#flourType').value = '';
+      $('#amount').value = '';
+      $('#cashPart').value = ''; $('#upiPart').value = '';
+      setPay('CASH');
+      updateCatHint();
+      var kind = data.type === 'expense' ? 'Expense' : 'Bill';
+      if (out.status === 'ok') {
+        var r = out.result || {}, shown = findTxnById(r.id || data.id) || data;
+        var savedLabel = isLocalMode() ? 'saved locally on this device' : 'saved to the cloud';
+        box.innerHTML = '<div class="msg ok"><strong>✓ ' + kind + ' ' + savedLabel + '</strong> — ' + inr(toPaise(data.amount)) + ' · ' + chip(data.category) + ' · ' + PAY_LABEL[data.payment] +
+          (data.payment === 'CREDIT' && findAccount(data.customer) ? '<br>' + esc(data.customer) + ': ' + balText(findAccount(data.customer).balance) : '') +
+          '<br><span class="hint">Bill No: ' + (r.billNo || shown.billNo || '—') + ' · ID: ' + esc(r.id || data.id) + '</span></div>';
+        toast(kind + ' saved');
+      } else {
+        box.innerHTML = '<div class="msg warn"><strong>⏳ ' + kind + ' saved on THIS phone only — not in the cloud yet.</strong><br>' + inr(toPaise(data.amount)) + ' · ' + esc(data.category) + ' · ' + PAY_LABEL[data.payment] +
+          '<br><span class="hint">' + esc(out.msg || 'No connection') + ' It is marked “pending” and will upload automatically when the connection works. ' +
+          (out.persisted === false ? '<b>This browser could not store it, so keep this page open until it uploads.</b>' : 'It is kept safely on this phone.') + '</span></div>';
+        toast('Saved on this phone — pending upload', true);
+      }
+      if (window.innerWidth > 700) $('#custName').focus();
+    }
+  } catch (err) {
+    box.innerHTML = '<div class="msg err">Something went wrong. Please check Storage → pending entries before entering the bill again.</div>';
+  } finally {
+    saving = false;
+    $('#saveBtn').textContent = 'Save Bill';
+    $('#saveBtn').disabled = !!locked;
+  }
+}
+function findTxnById(id) { return state.txns.filter(function (x) { return x.id === id; })[0]; }
+
+/* ---------- CREDIT (udhar) ----------
+   Balance = all credit bills - all payments received. Below zero means advance. */
+function newCredit() { return { open: '', q: '', amount: '', mode: 'CASH', date: '' }; }
+var cr = newCredit();
+function cleanName(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+function accounts() {
+  var map = Object.create(null);
+  function get(name) {
+    var k = name.toLowerCase();
+    return map[k] || (map[k] = { key: k, name: name, balance: 0, rows: [] });
+  }
+  state.txns.forEach(function (t) {
+    if (t.type === 'expense' || t.payment !== 'CREDIT' || !t.customer) return;
+    get(t.customer).rows.push({ date: t.date, time: t.time, what: 'Bill ' + (t.billNo || (t.pending ? '(pending)' : '')) + ' · ' + t.itemName, credit: toPaise(t.amount), paid: 0, pending: t.pending });
+  });
+  state.payments.forEach(function (p) {
+    get(p.customer).rows.push({ date: p.date, time: p.time, what: 'Payment · ' + PAY_LABEL[p.payment], credit: 0, paid: toPaise(p.amount), id: p.id, cancelled: !!p.cancelled, pending: p.pending });
+  });
+  return Object.keys(map).map(function (k) {
+    var a = map[k];
+    a.rows.sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); });
+    a.rows.forEach(function (r) { if (!r.cancelled) a.balance += r.credit - r.paid; r.balance = a.balance; });
+    return a;
+  }).sort(function (a, b) { return b.balance - a.balance || a.name.localeCompare(b.name); });
+}
+function findAccount(name) {
+  var k = cleanName(name).toLowerCase();
+  return accounts().filter(function (a) { return a.key === k; })[0];
+}
+function balPlain(p) { return p > 0 ? 'Due ' + inr(p) : p < 0 ? 'Advance ' + inr(-p) : 'Cleared ₹0.00'; }
+function balText(p) { return '<b class="' + (p > 0 ? 'due' : 'adv') + '">' + balPlain(p) + '</b>'; }
+
+function renderCredit() {
+  var el = $('#view-credit'), all = accounts();
+  var a = all.filter(function (x) { return x.key === cr.open; })[0];
+  if (a) { renderLedger(el, a); return; }
+  cr.open = '';
+  var due = 0, adv = 0;
+  all.forEach(function (x) { if (x.balance > 0) due += x.balance; else adv -= x.balance; });
+  el.innerHTML = '<div class="stats"><div class="stat"><div class="k">Total Due</div><div class="v">' + inr(due) + '</div></div>' +
+    '<div class="stat"><div class="k">Total Advance</div><div class="v">' + inr(adv) + '</div></div></div>' +
+    '<div class="card"><h2>Credit Customers</h2>' +
+    (all.length ? '<input type="search" id="crQ" placeholder="Search customer" value="' + esc(cr.q) + '"><div class="clist" id="crList"></div>' :
+      '<div class="empty">No credit yet. In Billing, enter the customer name and choose Credit.</div>') + '</div>';
+  if (!all.length) return;
+  var draw = function () {
+    var q = cr.q.trim().toLowerCase();
+    $('#crList').innerHTML = all.filter(function (x) { return x.key.indexOf(q) >= 0; }).map(function (x) {
+      return '<button type="button" data-act="cr-open" data-k="' + esc(x.key) + '"><span>' + esc(x.name) + '</span>' + balText(x.balance) + '</button>';
+    }).join('') || '<div class="empty">No customer found.</div>';
+  };
+  $('#crQ').addEventListener('input', function (e) { cr.q = e.target.value; draw(); });
+  draw();
+}
+function renderLedger(el, a) {
+  var today = dateKey(new Date());
+  el.innerHTML = '<div class="row" style="margin-bottom:14px"><button type="button" class="btn" data-act="cr-back">← All Customers</button></div>' +
+    '<div class="card narrow"><h2>' + esc(a.name) + '</h2><div class="bal">' + balText(a.balance) + '</div>' +
+    '<form id="payForm" novalidate autocomplete="off"><label>Amount Received<div class="money"><span>₹</span><input type="text" id="payAmt" inputmode="decimal" placeholder="0.00" value="' + esc(cr.amount) + '"></div></label>' +
+    (a.balance > 0 ? '<div class="row" style="margin:-4px 0 12px"><button type="button" class="btn sm" data-act="cr-full" data-v="' + (a.balance / 100).toFixed(2) + '">Full due ' + inr(a.balance) + '</button></div>' : '') +
+    '<div class="paymode two">' + ['CASH', 'UPI'].map(function (m) {
+      return '<label class="pm"><input type="radio" name="crpay" value="' + m + '"' + (cr.mode === m ? ' checked' : '') + '><span>' + PAY_LABEL[m] + '</span></label>';
+    }).join('') + '</div>' +
+    '<label>Payment Date<input type="date" id="payDate" max="' + today + '" value="' + esc(cr.date || today) + '"></label>' +
+    '<div id="payMsg"></div><button type="submit" class="btn primary big">Receive Payment</button></form></div>' +
+    '<div class="card"><h2>Statement</h2><div class="row" style="margin-bottom:12px"><button type="button" class="btn sm primary" data-act="cr-wa">Send on WhatsApp</button></div>' +
+    '<div>' + a.rows.map(function (r) {
+      return '<div class="lrow' + (r.cancelled ? ' void' : '') + '"><div><strong>' + esc(r.what) + '</strong><div class="hint">' + fmtDate(r.date) + ', ' + fmtTime(r.time) + (r.pending ? ' · ⏳ pending upload' : '') + '</div></div>' +
+        '<div class="lamt"><strong class="' + (r.credit ? 'due' : 'adv') + '">' + (r.credit ? '+ ' + inr(r.credit) : '− ' + inr(r.paid)) + '</strong>' +
+        '<div class="hint">' + (r.cancelled ? 'Cancelled' : balPlain(r.balance)) + '</div>' +
+        (r.id && !r.cancelled ? '<button type="button" class="btn sm danger" data-act="cr-void" data-id="' + esc(r.id) + '">Cancel</button>' : '') + '</div></div>';
+    }).join('') + '</div></div>';
+  $('#payAmt').addEventListener('input', function (e) { cr.amount = e.target.value; });
+  $('#payDate').addEventListener('change', function (e) { cr.date = e.target.value; });
+  document.querySelectorAll('input[name=crpay]').forEach(function (r) { r.addEventListener('change', function () { cr.mode = r.value; }); });
+  $('#payForm').addEventListener('submit', function (e) { e.preventDefault(); savePayment(a); });
+}
+var paySaving = false;
+async function savePayment(a) {
+  if (paySaving) return;
+  var box = $('#payMsg'), amount = parseAmount($('#payAmt').value), d = $('#payDate').value, now = new Date();
+  if (amount === null) { box.innerHTML = '<div class="msg err">Enter a valid amount greater than ₹0.</div>'; return; }
+  if (!validDate(d) || d > dateKey(now)) { box.innerHTML = '<div class="msg err">Choose today or an earlier date.</div>'; return; }
+  paySaving = true;
+  var btn = document.querySelector('#payForm button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  try {
+    var data = { id: 'PAY-' + d.replace(/-/g, '') + '-' + Date.now() + '-' + rand(4), customer: a.name, amount: amount, payment: cr.mode === 'UPI' ? 'UPI' : 'CASH', date: d, time: timeKey(now) };
+    var out = await submitOp('addPayment', data);
+    if (out.status === 'rejected') { box.innerHTML = '<div class="msg err"><strong>Not saved.</strong> ' + esc(out.error) + '</div>'; return; }
+    cr.amount = ''; cr.date = ''; cr.mode = 'CASH';
+    renderCredit();
+    var f = findAccount(a.name);
+    toast(out.status === 'ok' ? 'Payment saved. ' + (f ? balPlain(f.balance) : '') : 'Payment saved on this phone — pending upload', out.status !== 'ok');
+  } finally {
+    paySaving = false;
+    btn = document.querySelector('#payForm button[type=submit]'); if (btn) { btn.disabled = false; btn.textContent = 'Receive Payment'; }
+  }
+}
+async function cancelPayment(id) {
+  if (!confirm('Cancel this payment? It stays in the statement, crossed out, and is not counted.')) return;
+  var pend = findPendingOp('addPayment', id);
+  if (pend) {   // never reached the cloud: simply withdraw it
+    if (sending[pend.opId]) { toast('This payment is uploading right now. Try again in a few seconds.', true); return; }
+    removeFromOutbox(pend.opId); persistOutbox(); rebuildState(); renderCredit(); toast('Pending payment removed'); return;
+  }
+  var out = await submitOp('cancelPayment', { id: id });
+  renderCredit();
+  if (out.status === 'ok') toast('Payment cancelled');
+  else if (out.status === 'queued') toast('Cancellation saved on this phone — pending upload', true);
+  else toast(out.error, true);
+}
+function shareStatement() {
+  var a = accounts().filter(function (x) { return x.key === cr.open; })[0];
+  if (!a) return;
+  var rows = a.rows.filter(function (r) { return !r.cancelled; });
+  var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  canvas.width = 900; canvas.height = Math.max(1050, 360 + rows.length * 92);
+  var w = canvas.width, h = canvas.height;
+  var grad = ctx.createLinearGradient(0,0,w,h); grad.addColorStop(0,'#064e3b'); grad.addColorStop(1,'#0f766e');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,w,250);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 48px Arial'; ctx.fillText('SUZHAL FLOUR MILL',55,85);
+  ctx.font = '26px Arial'; ctx.fillText('CUSTOMER CREDIT STATEMENT',55,135);
+  ctx.fillStyle = '#ecfdf5'; ctx.font = '30px Arial'; ctx.fillText('Customer: ' + a.name,55,205);
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(35,275,w-70,h-310);
+  ctx.fillStyle = '#14532d'; ctx.font = 'bold 28px Arial'; ctx.fillText('Date',65,335); ctx.fillText('Details',260,335); ctx.fillText('Amount',690,335);
+  var y=390;
+  rows.forEach(function(r,i){
+    ctx.fillStyle = i%2 ? '#f0fdf4' : '#eff6ff'; ctx.fillRect(55,y-38,w-110,76);
+    ctx.fillStyle='#334155'; ctx.font='24px Arial'; ctx.fillText(fmtDate(r.date),70,y);
+    ctx.fillText(r.what,260,y,410);
+    ctx.textAlign='right'; ctx.fillStyle=r.credit?'#b91c1c':'#047857'; ctx.font='bold 24px Arial';
+    ctx.fillText((r.credit?'+ ':'− ')+inr(r.credit||r.paid),825,y); ctx.textAlign='left'; y+=92;
+  });
+  ctx.fillStyle='#0f172a'; ctx.font='bold 34px Arial'; ctx.fillText('BALANCE',65,h-100);
+  ctx.textAlign='right'; ctx.fillStyle=a.balance>0?'#b91c1c':'#047857'; ctx.fillText(balPlain(a.balance),825,h-100); ctx.textAlign='left';
+  ctx.fillStyle='#64748b'; ctx.font='20px Arial'; ctx.fillText('Generated by SUZHAL FLOUR MILL',55,h-45);
+  canvas.toBlob(function(blob){
+    if(!blob){ toast('Could not create statement image.',true); return; }
+    var file = new File([blob], 'Suzhal_Credit_'+a.name.replace(/[^a-z0-9]/gi,'_')+'.png',{type:'image/png'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'SUZHAL FLOUR MILL - '+a.name,text:'Credit statement for '+a.name}).catch(function(){});
+    } else {
+      var url=URL.createObjectURL(blob), link=document.createElement('a');
+      link.href=url; link.download=file.name; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},3000);
+      window.open('https://wa.me/?text='+encodeURIComponent('SUZHAL FLOUR MILL - Credit statement for '+a.name+'. Please attach the downloaded bill image.'),'_blank','noopener');
+      toast('Bill image downloaded. Attach it in WhatsApp.');
+    }
+  },'image/png');
+}
+function moneyCard(info, list) {
+  var sales = totals(list).pay, got = { CASH: 0, UPI: 0 };
+  state.payments.forEach(function (p) { if (!p.cancelled && p.date >= info.from && p.date <= info.to) got[p.payment] += toPaise(p.amount); });
+  return '<div class="card"><h2>Money Received &amp; Credit</h2><div class="table-wrap"><table class="narrow-t"><thead><tr><th></th><th class="num">Cash</th><th class="num">UPI</th></tr></thead><tbody>' +
+    '<tr><td>From bills</td><td class="num">' + inr(sales.CASH) + '</td><td class="num">' + inr(sales.UPI) + '</td></tr>' +
+    '<tr><td>From credit payments</td><td class="num">' + inr(got.CASH) + '</td><td class="num">' + inr(got.UPI) + '</td></tr></tbody>' +
+    '<tfoot><tr><td>Total received</td><td class="num">' + inr(sales.CASH + got.CASH) + '</td><td class="num">' + inr(sales.UPI + got.UPI) + '</td></tr></tfoot></table></div>' +
+    '<p style="margin:10px 0 0">Credit given in this period: <strong>' + inr(sales.CREDIT) + '</strong></p></div>';
+}
+
+/* ---------- MENU ITEMS (categories) ---------- */
+function renderItems() {
+  $('#view-items').innerHTML = '<div class="card narrow"><h2>Add Category</h2>' +
+    '<form id="catForm" novalidate autocomplete="off"><label>Category Name<input type="text" id="catName" maxlength="40" placeholder="Category name"></label>' +
+    '<div id="catMsg"></div><button type="submit" class="btn primary">Add Category</button></form></div>' +
+    '<div class="card narrow"><h2>Existing Categories (' + CATS.length + ')</h2>' +
+    '<p class="hint" style="margin-top:-6px">These categories are the flour types shown in Billing.</p>' +
+    '<div class="table-wrap"><table class="narrow-t"><thead><tr><th>#</th><th>Category</th><th></th></tr></thead><tbody>' +
+    CATS.map(function (c, i) { return '<tr><td>' + (i + 1) + '</td><td>' + chip(c) + '</td><td class="hint">' + (i < DEFAULT_CATS.length ? 'Default' : '') + '</td></tr>'; }).join('') +
+    '</tbody></table></div></div>';
+  $('#catForm').addEventListener('submit', saveCategory);
+}
+var catSaving = false;
+async function saveCategory(e) {
+  e.preventDefault();
+  if (catSaving) return;
+  var name = $('#catName').value.replace(/\s+/g, ' ').trim(), box = $('#catMsg');
+  if (!name) { box.innerHTML = '<div class="msg err">Enter a category name.</div>'; return; }
+  if (name.toLowerCase() === 'expense') { box.innerHTML = '<div class="msg err">"Expense" is reserved. Choose another name.</div>'; return; }
+  if (name.length > 40) { box.innerHTML = '<div class="msg err">Category name is too long.</div>'; return; }
+  if (state.categories.some(function (c) { return c.toLowerCase() === name.toLowerCase(); })) { box.innerHTML = '<div class="msg err">This category already exists.</div>'; return; }
+  catSaving = true;
+  try {
+    var out = await submitOp('addCategory', { name: name });
+    if (out.status === 'rejected') { box.innerHTML = '<div class="msg err">' + esc(out.error) + '</div>'; return; }
+    toast(out.status === 'ok' ? 'Category added' : 'Category saved on this phone — pending upload', out.status !== 'ok');
+    renderItems();
+  } finally { catSaving = false; }
+}
+
+/* ---------- ACCOUNTS ---------- */
+var acc = { tab: 'today', from: '', to: '', cat: '', q: '' };
+function periodInfo(tab) {
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  if (tab === 'today') return { from: dateKey(now), to: dateKey(now), label: DAYS_LONG[now.getDay()] + ', ' + d + ' ' + MONTHS[m] + ' ' + y };
+  if (tab === 'week') {
+    var mon = new Date(y, m, d - ((now.getDay() + 6) % 7)), sun = new Date(y, m, d - ((now.getDay() + 6) % 7) + 6);
+    return { from: dateKey(mon), to: dateKey(sun), label: 'This week: ' + fmtShort(mon) + ' – ' + fmtShort(sun) };
+  }
+  if (tab === 'month') return { from: y + '-' + pad(m + 1) + '-01', to: dateKey(new Date(y, m + 1, 0)), label: MONTHS[m] + ' ' + y };
+  return { from: '0000-00-00', to: '9999-99-99', label: 'All time — all saved transactions' };
+}
+function statCards(t) {
+  var exp = t.expense || 0;
+  return '<div class="stats"><div class="stat"><div class="k">Total Bills</div><div class="v">' + t.bills + '</div></div>' +
+    '<div class="stat"><div class="k">Expenses</div><div class="v">' + inr(exp) + '</div></div>' +
+    '<div class="stat"><div class="k">Net (Sales − Expenses)</div><div class="v">' + inr(t.total - exp) + '</div></div></div>';
+}
+function paySplit(p, total) {
+  p = p || {};
+  var other = (total || 0) - (p.UPI || 0) - (p.CASH || 0) - (p.CREDIT || 0);
+  return '<div class="paysplit">UPI: <strong>' + inr(p.UPI || 0) + '</strong> · Cash: <strong>' + inr(p.CASH || 0) + '</strong>' +
+    (p.CREDIT ? ' · Credit: <strong>' + inr(p.CREDIT) + '</strong>' : '') +
+    (other > 0 ? '<br><span class="hint">Payment not recorded: ' + inr(other) + '</span>' : '') + '</div>';
+}
+function catCards(t, share) {
+  return '<div class="cats">' + CATS.map(function (c, i) {
+    var pct = t.total > 0 ? Math.round(t.cat[c] * 100 / t.total) : 0;
+    return '<div class="catcard c' + (i % 3) + '"><div class="catname">' + esc(c) + '</div><div class="catamt">' + inr(t.cat[c]) + '</div>' +
+      '<div class="catsub">' + plural(t.catBills[c], 'bill') + (share ? ' · ' + pct + '%' : '') + '</div>' +
+      paySplit(t.catPay && t.catPay[c], t.cat[c]) +
+      (share ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' : '') + '</div>';
+  }).join('') +
+    '<div class="catcard grand"><div class="catname">Grand Total</div><div class="catamt">' + inr(t.total) + '</div>' +
+    '<div class="catsub">All categories · ' + plural(t.bills, 'bill') + '</div>' + paySplit(t.pay, t.total) + '</div></div>';
+}
+function sortTxns(list) {
+  return list.map(function (t, i) { return [t, i]; }).sort(function (a, b) {
+    var k = (b[0].date + b[0].time).localeCompare(a[0].date + a[0].time);
+    return k || b[1] - a[1];
+  }).map(function (x) { return x[0]; });
+}
+function txnTable(list) {
+  if (!list.length) return '<div class="empty">No transactions found.</div>';
+  var net = 0;
+  list.forEach(function (t) { net += isExpense(t) ? -toPaise(t.amount) : toPaise(t.amount); });
+  return '<div class="table-wrap"><table><thead><tr><th>Bill No</th><th>Transaction ID</th><th>Date</th><th>Time</th><th>Customer</th><th>Flour Type</th><th>Category</th><th>Payment</th><th class="num">Amount</th></tr></thead><tbody>' +
+    list.map(function (t) {
+      var x = isExpense(t);
+      return '<tr class="txn-row" data-txn-id="' + esc(t.id) + '"><td>' + (t.billNo || (t.pending ? '⏳' : '—')) + '</td><td>' + esc(t.id) + '</td><td>' + fmtDate(t.date) + '</td><td>' + fmtTime(t.time) + '</td><td>' + esc(x ? (t.customer || '—') : customerLabel(t)) +
+        '</td><td>' + esc(t.itemName) + '</td><td>' + chip(t.category) + '</td><td>' + (t.payment === 'MIXED' ? 'UPI + Cash (' + inr(toPaise(t.upiAmount || 0)) + ' + ' + inr(toPaise(t.cashAmount || 0)) + ')' : (PAY_LABEL[t.payment] || '—')) + (t.pending ? '<div class="hint" style="color:#92400e">⏳ pending upload</div>' : '') + '</td><td class="num">' + (x ? '−' : '') + inr(toPaise(t.amount)) + '</td></tr>';
+    }).join('') + '</tbody><tfoot><tr><td colspan="8">Net total (' + list.length + (list.length === 1 ? ' entry' : ' entries') + ')</td><td class="num">' + inr(net) + '</td></tr></tfoot></table></div>';
+}
+function renderAccounts() {
+  var el = $('#view-accounts');
+  var info = periodInfo(acc.tab);
+  var list = state.txns.filter(function (t) { return t.date >= info.from && t.date <= info.to; });
+  var t = totals(list);
+  var tabs = [['today', 'Today'], ['week', 'Weekly'], ['month', 'Monthly'], ['cat', 'Category-wise']];
+  var showDates = acc.tab !== 'today';
+  el.innerHTML = '<div class="tabs" role="tablist">' + tabs.map(function (x) {
+    return '<button type="button" role="tab" data-act="acc-tab" data-tab="' + x[0] + '" class="' + (acc.tab === x[0] ? 'active' : '') + '">' + x[1] + '</button>';
+  }).join('') + '</div>' +
+    '<p class="period">' + esc(info.label) + '</p>' + statCards(t) + catCards(t, acc.tab === 'cat') + moneyCard(info, list) +
+    '<div class="card"><h2>' + (acc.tab === 'today' ? "Today's Transactions" : acc.tab === 'week' ? "This Week's Transactions" : acc.tab === 'month' ? "This Month's Transactions" : 'All Transactions') + '</h2>' +
+    '<div class="row" style="margin-bottom:12px"><button type="button" class="btn sm primary" data-act="pdf-acc">Download PDF</button></div>' +
+    '<div class="filters">' +
+    '<label>Search<input type="search" id="fQ" placeholder="ID, customer, item" value="' + esc(acc.q) + '"></label>' +
+    '<label>Category<select id="fCat"><option value="">All categories</option>' + CATS.concat(['Expense']).map(function (c) {
+      return '<option value="' + esc(c) + '"' + (acc.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('') + '</select></label>' +
+    (showDates ? '<label>From date<input type="date" id="fFrom" value="' + esc(acc.from) + '"></label><label>To date<input type="date" id="fTo" value="' + esc(acc.to) + '"></label>' : '') +
+    '</div><div id="accInfo" class="hint" style="margin:12px 0 8px"></div><div id="accList"></div></div>';
+  $('#fQ').addEventListener('input', function (e) { acc.q = e.target.value; renderAccList(); });
+  $('#fCat').addEventListener('change', function (e) { acc.cat = e.target.value; renderAccList(); });
+  if (showDates) {
+    $('#fFrom').addEventListener('change', function (e) { acc.from = e.target.value; renderAccList(); });
+    $('#fTo').addEventListener('change', function (e) { acc.to = e.target.value; renderAccList(); });
+  }
+  renderAccList();
+}
+function accFiltered() {
+  var info = periodInfo(acc.tab), q = acc.q.trim().toLowerCase();
+  var base = state.txns.filter(function (t) { return t.date >= info.from && t.date <= info.to; });
+  var f = acc.tab === 'today' ? { from: '', to: '' } : acc;
+  var list = base.filter(function (t) {
+    if (f.from && t.date < f.from) return false;
+    if (f.to && t.date > f.to) return false;
+    if (acc.cat && t.category !== acc.cat) return false;
+    if (q && (t.id + ' ' + customerLabel(t) + ' ' + t.itemName + ' ' + t.category).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  return { info: info, base: base, list: list };
+}
+function renderAccList() {
+  var r = accFiltered();
+  $('#accInfo').textContent = 'Showing ' + r.list.length + ' of ' + r.base.length + (r.base.length === 1 ? ' entry' : ' entries');
+  $('#accList').innerHTML = txnTable(sortTxns(r.list)) + '<div id="txnActionBox"></div>';
+}
+function pdfAccounts() {
+  var r = accFiltered();
+  if (!r.list.length) { toast('No transactions to download for this selection.', true); return; }
+  var name = { today: 'Today', week: 'Weekly', month: 'Monthly', cat: 'All' }[acc.tab];
+  printDoc(r.info.label + (acc.cat ? ' · ' + acc.cat : '') + ' – Transactions', 'SuzhalFlourMill_Transactions_' + name + '_' + dateKey(new Date()), r.list);
+}
+
+/* ---------- STORAGE ---------- */
+var sv = { open: '', danger: false, step: 0, taps: 0, lastTap: 0 };
+function reportList(r) {
+  var map = {};
+  state.txns.forEach(function (t) { map[t.id] = t; });
+  return r.transactionIds.map(function (id) { return map[id]; }).filter(Boolean);
+}
+function renderStorage() {
+  var el = $('#view-storage');
+  if (sv.open && state.reports[sv.open]) { el.innerHTML = reportDetailHtml(state.reports[sv.open]); return; }
+  sv.open = '';
+  var keys = Object.keys(state.reports).sort().reverse();
+  var raw = (JSON.stringify(cloud) || '') + (JSON.stringify(outbox) || '');
+  var used = raw.length, pct = Math.min(100, Math.round(used * 100 / QUOTA_CHARS));
+  var html = cloudCardHtml() + (isLocalMode() ? '' : migrationCardHtml()) + problemsCardHtml() + '<div class="card"><h2>Monthly Reports</h2>';
+  if (!keys.length) html += '<div class="empty">No monthly reports yet. A report is created automatically when you save the first bill of a month.</div>';
+  else html += '<div class="rlist">' + keys.map(function (k) {
+    var r = state.reports[k];
+    return '<div class="rcard"><div class="m">' + esc(r.label) + '</div><div class="t">' + inr(toPaise(r.totalSales)) + '</div>' +
+      '<div class="hint">Grand total · ' + plural(r.totalBills, 'bill') + '</div>' +
+      '<div style="margin:8px 0;font-size:13px;line-height:1.7">' + CATS.map(function (c) {
+        return esc(c) + ': <strong>' + inr(toPaise(r.categoryTotals[c] || 0)) + '</strong>';
+      }).join('<br>') + '</div>' +
+      '<div class="hint">UPI: ' + inr(toPaise((r.paymentTotals || {}).UPI || 0)) + ' · Cash: ' + inr(toPaise((r.paymentTotals || {}).CASH || 0)) + ' · Credit: ' + inr(toPaise((r.paymentTotals || {}).CREDIT || 0)) + '</div>' +
+      '<div class="hint">Expenses: ' + inr(toPaise(r.totalExpenses || 0)) + '</div>' +
+      '<div class="hint" style="margin-bottom:10px">Updated ' + esc(fmtStamp(r.updatedAt)) + '</div>' +
+      '<div class="row"><button class="btn sm primary" data-act="open-report" data-m="' + esc(k) + '">Open</button>' +
+      '<button class="btn sm" data-act="csv-report" data-m="' + esc(k) + '">CSV</button>' +
+      '<button class="btn sm" data-act="pdf-report" data-m="' + esc(k) + '">PDF</button></div></div>';
+  }).join('') + '</div>';
+  html += '</div><div class="card"><h2>Backup &amp; Restore</h2>' +
+    (isLocalMode()
+      ? '<div class="msg ok">Your data is saved locally on this device in <b>IndexedDB</b>. Use the downloads below anytime to keep extra backup copies or move data between devices.</div>'
+      : '<div class="msg ok">Your data is stored in the shared cloud database and backed up to Google Drive automatically. The downloads below are extra copies for your own records.</div>') +
+    '<div class="row"><button class="btn" data-act="csv-all">All Transactions (CSV)</button>' +
+    '<button class="btn primary" data-act="json-backup">Download Full Backup (JSON)</button>' +
+    '<button class="btn" data-act="restore">Restore from Backup (JSON)</button></div>' +
+    '<p class="hint" style="margin-top:12px">Restore adds records that are missing and never deletes or overwrites existing bills.<br>Last backup downloaded: ' +
+    (state.meta.lastBackupAt ? esc(fmtStamp(state.meta.lastBackupAt)) : 'never') + '</p>' +
+    (isLocalMode()
+      ? '<div class="hint">Local database engine: <b>IndexedDB</b> (' + esc(IDB_NAME) + ') · approx. ' + Math.max(1, Math.round(used / 1000)) + ' KB of saved records</div></div>'
+      : '<div class="meter' + (pct >= 80 ? ' hot' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="hint">Offline copy kept on this phone: about ' + Math.max(1, Math.round(used / 1000)) + ' KB of roughly 5,000 KB (' + pct + '%)' +
+        (pct >= 80 ? ' — nearly full, please download a backup.' : '') + '</div></div>');
+  if (sv.danger) {
+    html += '<div class="card narrow" style="border:2px solid #dc2626;background:#fef2f2"><h2 style="color:#dc2626">Delete All Data</h2>' +
+      (isLocalMode()
+        ? '<p>This permanently deletes every bill, expense, credit payment and added category from <strong>this device\'s local IndexedDB database</strong>. It cannot be undone unless you have a backup.</p>' +
+          '<p class="hint">Tip: download a full JSON backup first.</p>'
+        : '<p>This permanently deletes every bill, expense, credit payment and added category from the <strong>shared cloud database, for EVERYONE using this website</strong>. It cannot be undone from the website.</p>' +
+          '<p class="hint">A safety copy is saved in Google Drive first. Tip: download a full backup as well.</p>') +
+      '<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="json-backup">Download Backup First</button></div>' +
+      '<div style="display:grid;gap:10px">' +
+      '<button class="btn danger solid" data-act="danger-1"' + (sv.step >= 1 ? ' disabled' : '') + '>1 · Yes, I want to delete all data</button>' +
+      '<button class="btn danger solid" data-act="danger-2"' + (sv.step !== 1 ? ' disabled' : '') + '>2 · I understand this cannot be undone</button>' +
+      '<button class="btn danger solid" data-act="danger-3"' + (sv.step !== 2 ? ' disabled' : '') + '>3 · Delete everything now</button>' +
+      '<button class="btn" data-act="danger-cancel">Cancel</button></div></div>';
+  } else {
+    html += '<div class="card"><button class="btn danger solid" data-act="danger-open">Delete All Data</button></div>';
+  }
+  el.innerHTML = html;
+}
+async function wipeAll() {
+  if (isLocalMode()) {
+    try {
+      await idbWipeBusinessData();
+    } catch (err) { toast('Could not clear local data: ' + err.message, true); sv.step = 0; renderStorage(); return; }
+    acc = { tab: 'today', from: '', to: '', cat: '', q: '' };
+    sv = { open: '', danger: false, step: 0, taps: 0, lastTap: 0 };
+    clearBill();
+    toast('All local data on this device deleted.');
+    render();
+    return;
+  }
+  try {
+    var out = await callApi({ action: 'wipeAll', confirm: 'DELETE ALL' });
+    applyServerData(out); rebuildState();
+  } catch (err) { toast(err.message, true); sv.step = 0; renderStorage(); return; }
+  acc = { tab: 'today', from: '', to: '', cat: '', q: '' };
+  sv = { open: '', danger: false, step: 0, taps: 0, lastTap: 0 };
+  clearBill();
+  toast('All cloud data deleted. A safety copy was saved in Google Drive.');
+  render();
+}
+function reportDetailHtml(r) {
+  var list = sortTxns(reportList(r)), tl = totals(list);
+  var t = { total: toPaise(r.totalSales), bills: r.totalBills, cat: {}, catBills: tl.catBills, catPay: tl.catPay, pay: tl.pay, expense: toPaise(r.totalExpenses || 0) };
+  CATS.forEach(function (c) { t.cat[c] = toPaise(r.categoryTotals[c] || 0); });
+  return '<div class="row" style="margin-bottom:14px"><button class="btn" data-act="close-report">← All Reports</button>' +
+    '<button class="btn primary" data-act="pdf-report" data-m="' + esc(r.month) + '">Download PDF</button>' +
+    '<button class="btn" data-act="csv-report" data-m="' + esc(r.month) + '">Download CSV</button></div>' +
+    '<p class="period" style="font-size:20px">' + esc(r.label) + ' <span class="hint" style="font-weight:400">· Last updated ' + esc(fmtStamp(r.updatedAt)) + '</span></p>' +
+    statCards(t) + catCards(t, true) + '<div class="card"><h2>Transactions</h2>' + txnTable(list) + '</div>';
+}
+
+/* ---------- CSV / JSON ---------- */
+function csvCell(v) {
+  var s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function csvRow(a) { return a.map(csvCell).join(','); }
+function txnRows(list) {
+  var asc = sortTxns(list).reverse();
+  return asc.map(function (t, i) {
+    var x = isExpense(t);
+    return csvRow([i + 1, t.billNo || '', t.id, t.date, t.time, x ? (t.customer || '') : customerLabel(t), t.itemName, t.category, x ? 'Expense' : 'Sale', (t.payment === 'MIXED' ? 'UPI + Cash (UPI '+Number(t.upiAmount||0).toFixed(2)+', Cash '+Number(t.cashAmount||0).toFixed(2)+')' : PAY_LABEL[t.payment] || ''), t.amount.toFixed(2)]);
+  });
+}
+var HEAD = csvRow(['S.No', 'Bill No', 'Transaction ID', 'Date', 'Time', 'Customer Name', 'Flour Type', 'Category', 'Type', 'Payment', 'Amount (INR)']);
+function download(name, text, mime) {
+  var blob = new Blob([text], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+}
+function csvReport(mk) {
+  var r = state.reports[mk];
+  if (!r) return;
+  var list = reportList(r), tl = totals(list), lines = [HEAD].concat(txnRows(list));
+  lines.push('', csvRow(['SUMMARY', r.label]), csvRow(['Total Sales', r.totalSales.toFixed(2)]), csvRow(['Total Bills', r.totalBills]),
+    csvRow(['Total Expenses', (r.totalExpenses || 0).toFixed(2)]),
+    csvRow(['Cash total', ((r.paymentTotals || {}).CASH || 0).toFixed(2)]), csvRow(['UPI total', ((r.paymentTotals || {}).UPI || 0).toFixed(2)]), csvRow(['Credit total', ((r.paymentTotals || {}).CREDIT || 0).toFixed(2)]), csvRow(['Net (Sales - Expenses)', ((toPaise(r.totalSales) - toPaise(r.totalExpenses || 0)) / 100).toFixed(2)]));
+  CATS.forEach(function (c) { lines.push(csvRow([c + ' total', (r.categoryTotals[c] || 0).toFixed(2)]), csvRow([c + ' - UPI', (tl.catPay[c].UPI / 100).toFixed(2)]), csvRow([c + ' - Cash', (tl.catPay[c].CASH / 100).toFixed(2)]), csvRow([c + ' - Credit', (tl.catPay[c].CREDIT / 100).toFixed(2)])); });
+  lines.push(csvRow(['Last updated', fmtStamp(r.updatedAt)]));
+  download('SuzhalFlourMill_Report_' + mk + '.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+  toast('Report downloaded');
+}
+function csvAll() {
+  if (!state.txns.length) { toast('There are no transactions to download yet.', true); return; }
+  download('SuzhalFlourMill_AllTransactions_' + dateKey(new Date()) + '.csv', '\ufeff' + [HEAD].concat(txnRows(state.txns)).join('\r\n'), 'text/csv;charset=utf-8');
+  toast('All transactions downloaded');
+}
+function printDoc(title, fileTitle, list) {
+  var tt = totals(list), asc = sortTxns(list).reverse();
+  var summary = '<strong>Grand Total: ' + inr(tt.total) + '</strong> &nbsp;|&nbsp; Bills: ' + tt.bills +
+    ' &nbsp;|&nbsp; UPI: ' + inr(tt.pay.UPI) + ' &nbsp;|&nbsp; Cash: ' + inr(tt.pay.CASH) + ' &nbsp;|&nbsp; Credit: ' + inr(tt.pay.CREDIT) + '<br>' +
+    CATS.map(function (c) { return esc(c) + ': ' + inr(tt.cat[c]) + ' (UPI ' + inr(tt.catPay[c].UPI) + ', Cash ' + inr(tt.catPay[c].CASH) + ', Credit ' + inr(tt.catPay[c].CREDIT) + ')'; }).join('<br>') + '<br>' +
+    'Expenses: ' + inr(tt.expense) + ' &nbsp;|&nbsp; Net: ' + inr(tt.net);
+  var rows = asc.map(function (t, i) {
+    var x = isExpense(t);
+    return '<tr><td>' + (i + 1) + '</td><td>' + fmtDate(t.date) + '</td><td>' + fmtTime(t.time) + '</td><td>' + esc(x ? (t.customer || '—') : customerLabel(t)) +
+      '</td><td>' + esc(t.itemName) + '</td><td style="text-align:right">' + (x ? '−' : '') + inr(toPaise(t.amount)) + '</td><td>' + (PAY_LABEL[t.payment] || '—') + '</td><td>' + (t.billNo || '—') + '</td></tr>';
+  }).join('');
+  $('#printArea').innerHTML = '<h1>' + APP + '</h1><h2>' + esc(title) + '</h2><div class="psum">' + summary + '</div>' +
+    '<table><thead><tr><th>S.No</th><th>Date</th><th>Time</th><th>Customer</th><th>Flour Type</th><th>Amt</th><th>Mode</th><th>Bill No</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  var old = document.title;
+  document.title = fileTitle;
+  var done = function () { document.title = old; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  toast('Choose "Save as PDF" in the print window');
+  window.print();
+}
+function pdfReport(mk) {
+  var r = state.reports[mk];
+  if (!r) return;
+  printDoc(r.label + ' – Monthly Report', 'SuzhalFlourMill_Report_' + mk, reportList(r));
+}
+function jsonBackup() {
+  var data = { app: APP, version: 1, exportedAt: new Date().toISOString(), categories: state.categories, items: [], transactions: state.txns.map(function (t) { var o = Object.assign({}, t); delete o.pending; return o; }), payments: state.payments.map(function (p) { var o = Object.assign({}, p); delete o.pending; return o; }), reports: state.reports };
+  download('SuzhalFlourMill_Backup_' + dateKey(new Date()) + '.json', JSON.stringify(data, null, 2), 'application/json');
+  lsSet(K_LASTDL, data.exportedAt); state.meta.lastBackupAt = data.exportedAt;
+  toast('Backup downloaded');
+  if (view === 'storage') renderStorage();
+}
+
+/* ---------- Restore ---------- */
+function validDate(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  var p = s.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+  return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2] && p[0] >= 2000 && p[0] <= 2200;
+}
+function validateBackup(text) {
+  var o;
+  try { o = JSON.parse(text); } catch (e) { return { error: 'This file is not valid JSON.' }; }
+  if (!o || typeof o !== 'object' || o.app !== APP || !(o.items === undefined || Array.isArray(o.items)) || !Array.isArray(o.transactions))
+    return { error: 'This is not a ' + APP + ' backup file.' };
+  var itemIds = {}, txIds = {}, items = [], txns = [], i;
+  var allCats = cleanCats(o.categories);
+  var srcItems = Array.isArray(o.items) ? o.items : [];
+  for (i = 0; i < srcItems.length; i++) {
+    var it = srcItems[i];
+    if (!it || typeof it.id !== 'string' || !it.id || itemIds[it.id] || typeof it.name !== 'string' || !it.name.trim() || it.name.length > 80 || allCats.indexOf(it.category) < 0)
+      return { error: 'Backup rejected: item #' + (i + 1) + ' is invalid.' };
+    itemIds[it.id] = 1;
+    items.push({ id: it.id, name: it.name.trim(), category: it.category, createdAt: typeof it.createdAt === 'string' ? it.createdAt : new Date().toISOString() });
+  }
+  for (i = 0; i < o.transactions.length; i++) {
+    var t = o.transactions[i];
+    if (t && t.deleted) continue;
+    var ok = t && typeof t.id === 'string' && t.id && t.id.length <= 64 && !txIds[t.id] && validDate(t.date) &&
+      typeof t.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(t.time) &&
+      typeof t.customer === 'string' && t.customer.length <= 60 &&
+      typeof t.itemName === 'string' && t.itemName.trim() && typeof t.itemId === 'string' &&
+      ((t.type === 'expense' && t.category === 'Expense') || (t.type !== 'expense' && allCats.indexOf(t.category) >= 0)) &&
+      (t.payment === undefined || t.payment === '' || t.payment === 'CASH' || t.payment === 'UPI' || (t.payment === 'MIXED' && typeof t.cashAmount === 'number' && typeof t.upiAmount === 'number' && Math.round((t.cashAmount+t.upiAmount)*100) === Math.round(t.amount*100)) || (t.payment === 'CREDIT' && t.type !== 'expense' && t.customer.trim())) &&
+      (t.billNo === undefined || (Number.isInteger(t.billNo) && t.billNo > 0)) && typeof t.amount === 'number' && isFinite(t.amount) && t.amount > 0 && t.amount <= 99999999 &&
+      Math.abs(t.amount * 100 - Math.round(t.amount * 100)) < 1e-6;
+    if (!ok) return { error: 'Backup rejected: transaction #' + (i + 1) + ' is invalid.' };
+    txIds[t.id] = 1;
+    txns.push({ id: t.id, billNo: t.billNo, type: t.type === 'expense' ? 'expense' : 'sale', payment: t.payment || '', date: t.date, time: t.time, customer: t.customer.trim(), itemId: t.itemId, itemName: t.itemName, category: t.category, amount: Math.round(t.amount * 100) / 100, cashAmount: t.cashAmount, upiAmount: t.upiAmount });
+  }
+  var payments = [], payIds = {}, src = Array.isArray(o.payments) ? o.payments : [];
+  for (i = 0; i < src.length; i++) {
+    var p = src[i];
+    if (!(p && typeof p.id === 'string' && p.id && !payIds[p.id] && validDate(p.date) && typeof p.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(p.time) &&
+      typeof p.customer === 'string' && cleanName(p.customer) && (p.payment === 'CASH' || p.payment === 'UPI') && typeof p.amount === 'number' && isFinite(p.amount) && p.amount > 0 && p.amount <= 99999999))
+      return { error: 'Backup rejected: payment #' + (i + 1) + ' is invalid.' };
+    payIds[p.id] = 1;
+    payments.push({ id: p.id, customer: cleanName(p.customer), amount: Math.round(p.amount * 100) / 100, payment: p.payment, date: p.date, time: p.time, cancelled: !!p.cancelled });
+  }
+  return { items: items, txns: txns, payments: payments, categories: allCats };
+}
+function onRestoreFile(ev) {
+  var file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  var fr = new FileReader();
+  fr.onload = async function () {
+    var res = validateBackup(String(fr.result));
+    if (res.error) { toast(res.error, true); return; }
+    var have = {};
+    state.txns.forEach(function (t) { have[t.id] = 1; });
+    var fresh = res.txns.filter(function (t) { return !have[t.id]; }).length;
+    if (!confirm('This backup has ' + res.txns.length + ' bills (' + fresh + ' new) and ' + res.payments.length + ' credit payments.\nExisting data will be kept. Add the missing records to the shared cloud database?')) return;
+    try {
+      var r = await uploadRecords({ categories: res.categories, txns: res.txns.slice().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); }), payments: res.payments });
+      toast(r.verified ? 'Restored: ' + r.added + ' records added, ' + r.existed + ' already present' : 'Restore finished with problems: ' + r.rejected.length + ' refused', !r.verified);
+      render();
+    } catch (err) { toast(err && err.message ? err.message : 'Restore failed. Nothing was changed.', true); }
+  };
+  fr.onerror = function () { toast('Could not read that file.', true); };
+  fr.readAsText(file);
+}
+
+/* ---------- Long-press transaction actions ---------- */
+var pressTimer = null, pressedTxn = '';
+function showTxnActions(id) {
+  var t = state.txns.filter(function(x){return x.id===id;})[0];
+  var box = $('#txnActionBox'); if(!t || !box) return;
+  pressedTxn=id;
+  box.innerHTML='<div class="txn-actions"><strong>Bill #'+(t.billNo||'—')+'</strong>'+(t.pending?'<span class="hint" style="flex-basis:100%;margin-top:-4px">⏳ pending upload</span>':'')+'<button class="btn sm primary" data-act="txn-edit" data-id="'+esc(id)+'">Edit</button><button class="btn sm danger" data-act="txn-delete" data-id="'+esc(id)+'">Delete</button><button class="btn sm" data-act="txn-close">Close</button></div>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var editingTxnId = '', editingRev = 1;
+function openEditTxn(id) {
+  var t=state.txns.filter(function(x){return x.id===id;})[0]; if(!t)return;
+  editingTxnId=id;editingRev=t.rev||1;
+  $('#editTitle').textContent=isExpense(t)?'Edit Expense':'Edit Transaction';
+  $('#editSubtitle').textContent='Bill #'+(t.billNo||'—')+' · '+fmtDate(t.date);
+  $('#editCustomer').value=t.customer||'';
+  $('#editAmount').value=String(t.amount);
+  $('#editCategory').innerHTML=CATS.map(function(c){return '<option value="'+esc(c)+'"'+(t.category===c?' selected':'')+'>'+esc(c)+'</option>';}).join('');
+  $('#editCategoryWrap').classList.toggle('hidden',isExpense(t));
+  $('#editPaymentWrap').classList.toggle('hidden',isExpense(t));
+  document.querySelectorAll('input[name=editPay]').forEach(function(r){r.checked=r.value===(t.payment||'CASH');r.disabled=isExpense(t)&&r.value!=='CASH'&&r.value!=='UPI';});
+  if(isExpense(t)){var er=document.querySelector('input[name=editPay][value="'+(t.payment==='UPI'?'UPI':'CASH')+'"]');if(er)er.checked=true;}
+  $('#editCash').value=String(t.cashAmount||0);$('#editUpi').value=String(t.upiAmount||0);
+  updateEditPaymentFields();$('#editFormHint').textContent='Check the details carefully before saving.';
+  var ov=$('#txnEditOverlay');ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(function(){$('#editCustomer').focus();},80);
+}
+function closeEditTxn(){var ov=$('#txnEditOverlay');ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';editingTxnId='';}
+function updateEditPaymentFields(){var pay=document.querySelector('input[name=editPay]:checked');$('#editSplitWrap').classList.toggle('hidden',!pay||pay.value!=='MIXED');}
+var editSaving = false;
+async function saveEditedTxn(e){
+  e.preventDefault();
+  if (editSaving) return;
+  var id=editingTxnId,t=state.txns.filter(function(x){return x.id===id;})[0];if(!t)return;
+  var customer=cleanName($('#editCustomer').value),amount=parseAmount($('#editAmount').value);
+  if(amount===null){$('#editFormHint').textContent='Please enter a valid amount greater than zero.';$('#editAmount').focus();return;}
+  var payment=document.querySelector('input[name=editPay]:checked');payment=payment?payment.value:'CASH';
+  if(payment==='CREDIT'&&(!customer||customer.toLowerCase()==='walk-in customer')){$('#editFormHint').textContent='Please enter a customer name for a Credit bill.';$('#editCustomer').focus();return;}
+  var cash=0,upi=0;
+  if(payment==='MIXED'){cash=parseAmount($('#editCash').value);upi=parseAmount($('#editUpi').value);if(cash===null||upi===null||Math.round((cash+upi)*100)!==Math.round(amount*100)){$('#editFormHint').textContent='Cash + UPI amounts must exactly equal the total amount.';return;}}
+  var cat=isExpense(t)?t.category:$('#editCategory').value;
+  var fields={customer:customer,amount:amount,payment:payment,category:cat};
+  if(payment==='MIXED'){fields.cashAmount=cash;fields.upiAmount=upi;}
+  /* A bill that has not reached the cloud yet (or already has a waiting edit): change the waiting entry itself. */
+  var waiting=findPendingOp('addTxn',id),waitingEdit=findPendingOp('editTxn',id),target=waiting||waitingEdit;
+  if(target){
+    if(sending[target.opId]){$('#editFormHint').textContent='This bill is uploading right now. Please try again in a few seconds.';return;}
+    if(waiting){
+      Object.assign(waiting.data,{customer:customer,amount:amount,payment:payment,category:cat});
+      if(payment==='MIXED'){waiting.data.cashAmount=cash;waiting.data.upiAmount=upi;}else{delete waiting.data.cashAmount;delete waiting.data.upiAmount;}
+    } else { waitingEdit.data.fields=fields; }
+    persistOutbox();rebuildState();closeEditTxn();renderAccounts();toast('Updated — still pending upload',true);flushAll();return;
+  }
+  editSaving=true;
+  var sb=document.querySelector('#txnEditForm button[type=submit]');if(sb){sb.disabled=true;sb.textContent='Saving…';}
+  try{
+    var out=await submitOp('editTxn',{id:id,baseRev:editingRev,fields:fields});
+    if(out.status==='ok'){closeEditTxn();renderAccounts();toast('Transaction updated successfully');}
+    else if(out.status==='queued'){closeEditTxn();renderAccounts();toast('Change saved on this phone — pending upload',true);}
+    else if(out.code==='conflict'||out.code==='deleted'){closeEditTxn();renderAccounts();toast(out.error,true);}
+    else{$('#editFormHint').textContent=out.error||'Could not update transaction.';}
+  }finally{editSaving=false;if(sb){sb.disabled=false;sb.textContent='✓ Save Changes';}}
+}
+
+async function deleteTxn(id){
+  var t=state.txns.filter(function(x){return x.id===id;})[0];if(!t)return;
+  if(!confirm('Delete bill #'+(t.billNo||'—')+'? This cannot be undone.'))return;
+  var waiting=findPendingOp('addTxn',id),waitingEdit=findPendingOp('editTxn',id);
+  if((waiting&&sending[waiting.opId])||(waitingEdit&&sending[waitingEdit.opId])){toast('This bill is uploading right now. Try again in a few seconds.',true);return;}
+  if(waitingEdit)removeFromOutbox(waitingEdit.opId);
+  if(waiting){   // never reached the cloud: just withdraw it
+    removeFromOutbox(waiting.opId);persistOutbox();rebuildState();renderAccounts();toast('Pending bill removed');return;
+  }
+  var out=await submitOp('deleteTxn',{id:id});
+  renderAccounts();
+  if(out.status==='ok')toast('Transaction deleted');
+  else if(out.status==='queued')toast('Delete saved on this phone — pending upload',true);
+  else toast(out.error||'Could not delete transaction.',true);
+}
+document.addEventListener('pointerdown',function(e){
+  var row=e.target.closest('.txn-row');if(!row)return;
+  pressedTxn=row.getAttribute('data-txn-id');
+  clearTimeout(pressTimer);pressTimer=setTimeout(function(){showTxnActions(pressedTxn);},600);
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(pressTimer);});});
+document.addEventListener('contextmenu',function(e){var row=e.target.closest('.txn-row');if(row){e.preventDefault();showTxnActions(row.getAttribute('data-txn-id'));}});
+
+/* ---------- Events ---------- */
+document.addEventListener('click', function (e) {
+  var v = e.target.closest('[data-view]');
+  if (v) { go(v.getAttribute('data-view')); return; }
+  var b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  var act = b.getAttribute('data-act');
+  if (act === 'acc-tab') { acc.tab = b.getAttribute('data-tab'); acc.from = ''; acc.to = ''; acc.cat = ''; acc.q = ''; renderAccounts(); }
+  else if (act === 'cr-open') { cr = newCredit(); cr.open = b.getAttribute('data-k'); renderCredit(); window.scrollTo(0, 0); }
+  else if (act === 'cr-back') { cr = newCredit(); renderCredit(); }
+  else if (act === 'cr-full') { cr.amount = b.getAttribute('data-v'); $('#payAmt').value = cr.amount; }
+  else if (act === 'cr-void') cancelPayment(b.getAttribute('data-id'));
+  else if (act === 'cr-wa') shareStatement();
+   else if (act === 'txn-edit') openEditTxn(b.getAttribute('data-id'));
+   else if (act === 'txn-edit-close') closeEditTxn();
+   else if (act === 'txn-delete') deleteTxn(b.getAttribute('data-id'));
+   else if (act === 'txn-close') { $('#txnActionBox').innerHTML=''; pressedTxn=''; }
+  else if (act === 'pdf-report') pdfReport(b.getAttribute('data-m'));
+  else if (act === 'pdf-acc') pdfAccounts();
+  else if (act === 'danger-open') { sv.danger = true; sv.step = 0; renderStorage(); window.scrollTo(0, document.body.scrollHeight); }
+  else if (act === 'danger-1') { sv.step = 1; renderStorage(); }
+  else if (act === 'danger-2' && sv.step === 1) { sv.step = 2; renderStorage(); }
+  else if (act === 'danger-3' && sv.step === 2) wipeAll();
+  else if (act === 'danger-cancel') { sv.danger = false; sv.step = 0; renderStorage(); }
+  else if (act === 'open-report') { sv.open = b.getAttribute('data-m'); renderStorage(); window.scrollTo(0, 0); }
+  else if (act === 'close-report') { sv.open = ''; renderStorage(); }
+  else if (act === 'csv-report') csvReport(b.getAttribute('data-m'));
+  else if (act === 'csv-all') csvAll();
+  else if (act === 'json-backup') jsonBackup();
+  else if (act === 'restore') { if (locked) toast(locked, true); else $('#restoreFile').click(); }
+  else if (act === 'cloud-sync') {
+    if (view === 'storage') cloudSyncNow();
+    else pull(true).then(function (r) {
+      if (isLocalMode()) toast(r.ok ? 'Refreshed from local IndexedDB' : r.error, !r.ok);
+      else toast(r.ok ? (outbox.length ? plural(outbox.length, 'entry') + ' still waiting' : 'Synchronised with the cloud') : r.error, !r.ok || outbox.length > 0);
+    });
+  }
+  else if (act === 'cloud-backup') cloudBackupNow();
+  else if (act === 'drive-list') driveList();
+  else if (act === 'drive-restore') driveRestore(b.getAttribute('data-id'), b.getAttribute('data-n'));
+  else if (act === 'mig-start') startMigration();
+  else if (act === 'mig-delete') deleteLegacy();
+  else if (act === 'mig-download') { var sc0 = legacyScan(); if (sc0) download('SuzhalFlourMill_OldPhoneData_' + dateKey(new Date()) + '.json', sc0.raw, 'application/json'); }
+  else if (act === 'problem-dismiss') { problems.splice(+b.getAttribute('data-i'), 1); persistProblems(); refreshBanner(); renderStorage(); }
+  else if (act === 'problem-clear') { problems = []; persistProblems(); refreshBanner(); renderStorage(); }
+});
+document.addEventListener('focusout', function () { if (renderDirty) setTimeout(function () { if (renderDirty && !userBusy()) { renderDirty = false; render(); } }, 400); });
+$('#billForm').addEventListener('submit', saveBill);
+$('#txnEditForm').addEventListener('submit', saveEditedTxn);
+document.querySelectorAll('input[name=editPay]').forEach(function(r){r.addEventListener('change',updateEditPaymentFields);});
+$('#txnEditOverlay').addEventListener('click',function(e){if(e.target===this)closeEditTxn();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#txnEditOverlay').classList.contains('open'))closeEditTxn();});
+$('#clearBtn').addEventListener('click', clearBill);
+$('#flourType').addEventListener('change', updateCatHint);
+$('#custName').addEventListener('input', updateCreditHint);
+$('#amount').addEventListener('input', updateMixedHint);
+document.querySelectorAll('input[name=pay]').forEach(function (r) { r.addEventListener('change', updateCatHint); });
+['cashPart','upiPart'].forEach(function(id){ $('#'+id).addEventListener('input', updateMixedHint); });
+$('#restoreFile').addEventListener('change', onRestoreFile);
+window.addEventListener('hashchange', function () {
+  var h = location.hash.replace('#', '');
+  if (h !== view) go(h);
+});
+window.addEventListener('storage', function (e) {   // another tab of this browser changed the phone copy
+  if (e.key === K_OUTBOX) { outbox = lsGet(K_OUTBOX, []); if (!Array.isArray(outbox)) outbox = []; }
+  else if (e.key === K_CACHE) cloud = loadCache();
+  else if (e.key === K_PROBLEMS) problems = lsGet(K_PROBLEMS, []);
+  else return;
+  rebuildState(); renderCloudPill(); refreshBanner(); scheduleRender();
+});
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) return;
+  render(); poll();
+});
+window.addEventListener('online', function () { if (!isLocalMode()) pull(false); });
+window.addEventListener('offline', function () { if (!isLocalMode()) setNet('offline', 'No internet connection.'); });
+
+/* ---------- Start ---------- */
+async function init() {
+  buildNav();
+  if (isLocalMode()) {
+    try {
+      await idbLoadAll();
+      locked = '';
+    } catch (err) {
+      locked = 'Local IndexedDB storage is unavailable: ' + (err && err.message || err);
+    }
+  } else {
+    if (!cloudConfigured()) locked = 'This website is not connected to the cloud yet. Bills cannot be saved. See SETUP_INSTRUCTIONS.';
+    rebuildState();
+  }
+  var h = location.hash.replace('#', '');
+  var startView = VIEWS.some(function (v) { return v.id === h; }) ? h : 'billing';
+  refreshBanner();
+  renderCloudPill();
+  go(startView);
+  if (!isLocalMode() && cloudConfigured()) {
+    pull(false).then(function () { offerMigration(); });
+    startPolling();
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
